@@ -34,7 +34,7 @@
         steam
         libreoffice
         kicad
-        firefox
+        #firefox
         blender
         inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
 

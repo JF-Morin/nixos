@@ -11,6 +11,7 @@ return {
                 null_ls.builtins.formatting.shfmt,        -- Shell
                 null_ls.builtins.formatting.stylua,       -- Lua
                 null_ls.builtins.formatting.taplo,        -- TOML
+                null_ls.builtins.formatting.typstyle,     -- Typst
             },
         })
         vim.keymap.set("n", "<leader>cf", vim.lsp.buf.format, { desc = "Format Buffer" })

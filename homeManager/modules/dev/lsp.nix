@@ -20,6 +20,7 @@
         svelte-language-server                    # Svelte
         tailwindcss-language-server               # Tailwind CSS
         taplo                                     # TOML
+        tinymist                                  # Typst
         typescript-language-server                # TypeScript / JavaScript
         vscode-extensions.rust-lang.rust-analyzer # Rust
         yaml-language-server                      # YAML

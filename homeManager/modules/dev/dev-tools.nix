@@ -14,5 +14,6 @@
         gcc
         gnumake
         openssl
+        typst
     ];
 }
