@@ -28,6 +28,7 @@
                 m    = "merge";
                 ma   = "merge --abort";
                 mc   = "merge --continue";
+                mt   = "mergetool";
                 co   = "checkout";
                 cob  = "checkout -b";
                 ps   = "push";
