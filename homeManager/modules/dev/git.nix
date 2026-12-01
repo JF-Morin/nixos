@@ -62,6 +62,12 @@
             };
             diff.tool       = "vimdiff";
             difftool.prompt = false;
+            merge.tool          = "nvimdiff";
+            merge.conflictstyle = "zdiff3";
+            mergetool = {
+                prompt     = false;
+                keepBackup = false;
+            };
         };
     };
 }

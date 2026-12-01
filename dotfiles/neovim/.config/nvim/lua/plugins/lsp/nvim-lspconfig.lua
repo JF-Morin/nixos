@@ -34,6 +34,7 @@ return {
             'svelte',
             'tailwindcss',
             'taplo',
+            'tinymist',
             'lemminx',
             'zls',
         })

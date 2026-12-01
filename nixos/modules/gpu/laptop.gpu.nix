@@ -38,4 +38,7 @@
 
     # Disable conflicting power management daemons if using TLP
     services.power-profiles-daemon.enable = false;
+
+    # Battery info over D-Bus (needed by Noctalia's battery widget; compatible with TLP)
+    services.upower.enable = true;
 }

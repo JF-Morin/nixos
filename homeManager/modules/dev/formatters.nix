@@ -9,5 +9,6 @@
         shfmt       # Shell / Bash
         stylua      # Lua
         taplo       # TOML
+        typstyle    # Typst
     ];
 }
