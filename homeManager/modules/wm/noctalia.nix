@@ -10,9 +10,6 @@ in
   };
 
   # Deploy Noctalia color templates
-  home.file.".config/noctalia/templates/neovim.tmpl" = {
-    source = ./noctalia-templates/neovim.tmpl;
-  };
   home.file.".config/noctalia/templates/ghostty.tmpl" = {
     source = ./noctalia-templates/ghostty.tmpl;
   };
@@ -28,10 +25,6 @@ in
 
   # Register templates in Noctalia's config so templates-apply knows about them
   home.file.".config/noctalia/templates.toml".text = ''
-    [theme.templates.user.neovim]
-    input_path  = "$XDG_CONFIG_HOME/noctalia/templates/neovim.tmpl"
-    output_path = "$XDG_CONFIG_HOME/nvim/lua/matugen.lua"
-
     [theme.templates.user.ghostty]
     input_path  = "$XDG_CONFIG_HOME/noctalia/templates/ghostty.tmpl"
     output_path = "$XDG_CONFIG_HOME/ghostty/themes/noctalia"
@@ -69,23 +62,6 @@ in
   systemd.user.paths.noctalia-theme-sync = {
     Unit.Description = "Watch Noctalia settings for theme changes";
     Path.PathChanged = "%h/.local/state/noctalia/settings.toml";
-    Install.WantedBy = [ "default.target" ];
-  };
-
-  # Service: sends SIGUSR1 to running Neovim instances after matugen.lua is updated
-  systemd.user.services.noctalia-neovim-sync = {
-    Unit.Description = "Reload Neovim colors after Noctalia updates matugen.lua";
-    Service = {
-      Type      = "oneshot";
-      ExecStart = "${pkgs.procps}/bin/pkill -SIGUSR1 nvim";
-      SuccessExitStatus = [ 0 1 ];
-    };
-  };
-
-  # Path unit: fires when Noctalia writes a new matugen.lua
-  systemd.user.paths.noctalia-neovim-sync = {
-    Unit.Description = "Watch matugen.lua for Noctalia color updates";
-    Path.PathChanged = "%h/.config/nvim/lua/matugen.lua";
     Install.WantedBy = [ "default.target" ];
   };
 

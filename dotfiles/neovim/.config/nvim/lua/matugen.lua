@@ -5,7 +5,7 @@ function M.setup()
     base00 = '#1e2127',
     base01 = '#282c34',
     base02 = '#313640',
-    base03 = '#616b7f',
+    base03 = '#646b79',
     base04 = '#61afef',
     base05 = '#cdd4e1',
     base06 = '#cdd4e1',
@@ -26,9 +26,9 @@ function M.setup()
 
   -- telescope.nvim
   hi('TelescopeNormal',         { fg = '#cdd4e1',          bg = '#1e2127' })
-  hi('TelescopeBorder',         { fg = '#616b7f',             bg = '#1e2127' })
+  hi('TelescopeBorder',         { fg = '#646b79',             bg = '#1e2127' })
   hi('TelescopePromptNormal',   { fg = '#cdd4e1',          bg = '#1e2127' })
-  hi('TelescopePromptBorder',   { fg = '#616b7f',             bg = '#1e2127' })
+  hi('TelescopePromptBorder',   { fg = '#646b79',             bg = '#1e2127' })
   hi('TelescopePromptPrefix',   { fg = '#61afef',             bg = '#1e2127' })
   hi('TelescopePromptCounter',  { fg = '#61afef',  bg = '#1e2127' })
   hi('TelescopePromptTitle',    { fg = '#1e2127',             bg = '#61afef' })
@@ -40,7 +40,7 @@ function M.setup()
 
   -- mini.pick
   hi('MiniPickNormal',         { fg = '#cdd4e1',          bg = '#1e2127' })
-  hi('MiniPickBorder',         { fg = '#616b7f',             bg = '#1e2127' })
+  hi('MiniPickBorder',         { fg = '#646b79',             bg = '#1e2127' })
   hi('MiniPickPrompt',   { fg = '#cdd4e1',          bg = '#1e2127' })
   hi('MiniPickPromptPrefix',   { fg = '#61afef',             bg = '#1e2127' })
   hi('MiniPickBorderText',    { fg = '#1e2127',             bg = '#61afef' })

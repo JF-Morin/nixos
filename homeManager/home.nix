@@ -52,6 +52,7 @@
         tailscale # VPN service
         nmap # Network mapping
         proton-vpn # Proton VPN
+        rustdesk # Remote desktop client
 
         # Tools
         flatpak

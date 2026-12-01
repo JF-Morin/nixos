@@ -36,6 +36,12 @@
   # networking.interfaces.enp5s0.useDHCP = lib.mkDefault true;
   # networking.interfaces.wlp4s0.useDHCP = lib.mkDefault true;
 
+  # Wake-on-LAN via magic packet on the wired NIC (MAC f0:2f:74:15:d4:49)
+  networking.interfaces.enp5s0.wakeOnLan = {
+    enable = true;
+    policy = [ "magic" ];
+  };
+
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 }
