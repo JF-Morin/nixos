@@ -85,13 +85,15 @@
 
     # Bootloader.
     boot.loader.systemd-boot.enable = true;
+    boot.loader.systemd-boot.configurationLimit = 3; # Boot menu entries to keep
     boot.loader.efi.canTouchEfiVariables = true;
 
     networking.hostName = "JF-"+"${sysConfig.system.name}"; # Define your hostname.
     #networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
     # Enable networking
     networking.networkmanager.enable = true;
-    systemd.services.NetworkManager-wait-online.enable = true;
+    # Do not hold up the boot until the network is connected (shares: see nas-mount.nix)
+    systemd.services.NetworkManager-wait-online.enable = false;
 
     services.avahi = {
         enable = true;
