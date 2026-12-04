@@ -1,9 +1,11 @@
+# Laptop graphics (Intel integrated GPU) and battery/power settings.
 { config, pkgs, ... }: {
 
     # 1. Hardware Video Acceleration (Intel VA-API)
     hardware.graphics = {
-        enable = true;
-        enable32Bit = true;
+        enable = true;        # OpenGL/Vulkan support
+        enable32Bit = true;   # ...also for 32-bit apps (Steam and older games)
+        # Video decoding/encoding drivers (smooth video with less battery use).
         extraPackages = with pkgs; [
             intel-media-driver # For Broadwell (5th gen) and newer CPUs
             intel-vaapi-driver # For older Intel CPUs (can be kept as fallback)
@@ -21,12 +23,15 @@
     };
 
     # 3. Laptop Power Management (Crucial for battery life!)
+    # TLP: automatic power saving, with different settings on battery and when plugged in.
     services.tlp = {
         enable = true;
         settings = {
+            # How the CPU picks its speed: full speed when plugged in, save power on battery.
             CPU_SCALING_GOVERNOR_ON_AC = "performance";
             CPU_SCALING_GOVERNOR_ON_BAT = "powersave";
 
+            # Speed vs battery preference given to the CPU itself.
             CPU_ENERGY_PERF_POLICY_ON_AC = "performance";
             CPU_ENERGY_PERF_POLICY_ON_BAT = "power";
 

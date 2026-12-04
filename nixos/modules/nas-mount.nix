@@ -1,3 +1,5 @@
+# Connects the NAS (SMB) shares in the background as soon as the network is up,
+# instead of making the boot wait for the network.
 { lib, pkgs, sysConfig, ... }:
 
 let

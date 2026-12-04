@@ -1,6 +1,8 @@
+# Neovim editor. Its Lua configuration lives in dotfiles/neovim (linked below).
 { config, pkgs, lib, ... }:
 
 let
+  # Treesitter parsers (syntax highlighting per language), built by Nix.
   g = pkgs.vimPlugins.nvim-treesitter.grammarPlugins;
 
   # Languages beyond the 7 Neovim ships built-in
@@ -30,11 +32,13 @@ in
     value.source = "${g.${lang}}/parser/${lang}.so";
   }) extraParsers);
 
+  # Default editor for the terminal (git, sudoedit, ...).
   home.sessionVariables = {
     EDITOR = "nvim";
     VISUAL = "nvim";
   };
 
+  # Typing vi or vim opens Neovim.
   home.shellAliases = {
     vi  = "nvim";
     vim = "nvim";

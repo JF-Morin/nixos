@@ -1,10 +1,11 @@
+# Terminal setup.
 { ... } :
 
 {
     imports = [
-        ./zsh.nix
-        ./eza.nix
-        ./oh-my-posh.nix
-        ./ghostty.nix
+        ./zsh.nix         # Shell
+        ./eza.nix         # Modern `ls`
+        ./oh-my-posh.nix  # Prompt theme
+        ./ghostty.nix     # Terminal app
     ];
 }

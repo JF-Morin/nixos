@@ -1,3 +1,5 @@
+# Noctalia: the desktop shell (bar, launcher, notifications, lock screen).
+# Here: extra colour palettes, colour templates for other apps, and plugins.
 { config, pkgs, inputs, ... }:
 
 let
@@ -5,11 +7,14 @@ let
 in
 {
   # Deploy custom palettes
+  # A colour palette you can pick in Noctalia's settings.
   home.file.".config/noctalia/palettes/Nord.json" = {
     source = ./noctalia-palettes/Nord.json;
   };
 
   # Deploy Noctalia color templates
+  # Templates turn the current Noctalia colours into theme files for other apps,
+  # so Ghostty, Zen and Herdr follow the desktop theme.
   home.file.".config/noctalia/templates/ghostty.tmpl" = {
     source = ./noctalia-templates/ghostty.tmpl;
   };
@@ -24,6 +29,7 @@ in
   };
 
   # Register templates in Noctalia's config so templates-apply knows about them
+  # input_path = the template; output_path = the theme file written for the app.
   home.file.".config/noctalia/templates.toml".text = ''
     [theme.templates.user.ghostty]
     input_path  = "$XDG_CONFIG_HOME/noctalia/templates/ghostty.tmpl"
@@ -66,6 +72,7 @@ in
   };
 
   # Audio Switcher plugin
+  # Your own Noctalia panel to pick the audio output (Super+A in hyprland.nix).
   home.file.".local/share/noctalia/plugins/jf/audio-switcher/plugin.toml".source =
     ./noctalia-plugins/audio-switcher/plugin.toml;
   home.file.".local/share/noctalia/plugins/jf/audio-switcher/panel.luau".source =

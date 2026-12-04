@@ -1,14 +1,16 @@
+# Bluetooth support (headphones, controllers, mice...).
+# Pairing is done from the Noctalia bar.
 { config, pkgs, ... }: 
 
 {
     # Enable bluetooth
     hardware.bluetooth = {
         enable = true;
-        powerOnBoot = true;
+        powerOnBoot = true;          # Turn the Bluetooth adapter on at startup
         settings = {
             General = {
-                Experimental = true;
-                FastConnectable = true;
+                Experimental = true;     # Extra features, e.g. showing headphone battery level
+                FastConnectable = true;  # Reconnect to known devices faster (uses a bit more power)
             };
         };
 

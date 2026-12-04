@@ -1,3 +1,6 @@
+# Hyprland: the tiling window manager. The whole hyprland.conf is written below
+# (monitors, startup apps, look, animations, keyboard shortcuts).
+# The cheat sheet (Super+Shift+/) reads keybinds.toml: update it with the shortcuts.
 { config, pkgs, lib, sysConfig, ... }:
 
 {
@@ -13,6 +16,8 @@
         systemd.enable = false;
     };
 
+    # On rebuild, print a reminder when this file changed since the last rebuild,
+    # so keybinds.toml (the cheat sheet) can be kept in sync.
     home.activation.cheatsheetReminder = lib.hm.dag.entryAfter ["writeBoundary"] ''
         HASH_FILE="$HOME/.local/state/hyprland-nix.hash"
         HYPRLAND_NIX="$HOME/Projects/nixos/homeManager/modules/wm/hyprland.nix"
@@ -26,8 +31,10 @@
         fi
     '';
 
+    # ~/.config/hypr/hyprland.conf. The monitor line differs between desktop and laptop.
+    # Colours and window rules from Noctalia are added by the `source =` line at the end.
     xdg.configFile."hypr/hyprland.conf" = {
-        force = true;
+        force = true;  # Replace the file even if it was edited by hand
         text = ''
             ################
             ### MONITORS ###
