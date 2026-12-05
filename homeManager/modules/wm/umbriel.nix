@@ -241,13 +241,10 @@ let
             "Mod+Alt+Up"    = "window-modify-secondary-extent -0.02";
             "Mod+Alt+Down"  = "window-modify-secondary-extent +0.02";
 
-            # --- Super+Shift+Alt = shift window within layout ---
-            "Mod+Shift+Alt+H"     = "column-move-left";
-            "Mod+Shift+Alt+L"     = "column-move-right";
+            # --- Super+Shift+Alt = move window up/down within its column ---
+            # (Moving left/right is Super+Shift+H/L.)
             "Mod+Shift+Alt+K"     = "window-move-up";
             "Mod+Shift+Alt+J"     = "window-move-down";
-            "Mod+Shift+Alt+Left"  = "column-move-left";
-            "Mod+Shift+Alt+Right" = "column-move-right";
             "Mod+Shift+Alt+Up"    = "window-move-up";
             "Mod+Shift+Alt+Down"  = "window-move-down";
 

@@ -151,14 +151,6 @@ desc = "Taller window"
 title = "{super} + {shift} + {alt}  Super+Shift+Alt — Move in Layout"
 
 [[section.bind]]
-key  = "{super} + {shift} + {alt} + h  or  ←"
-desc = "Move column left"
-
-[[section.bind]]
-key  = "{super} + {shift} + {alt} + l  or  →"
-desc = "Move column right"
-
-[[section.bind]]
 key  = "{super} + {shift} + {alt} + k  or  ↑"
 desc = "Move window up in its column"
 
