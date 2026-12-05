@@ -45,7 +45,7 @@
             $browser = zen
             $lock = noctalia msg session lock
             $script_switch_audio_sink = $HOME/Projects/nixos/scripts/switch_audio_sink.sh
-            $cheatsheet = $HOME/Projects/nixos/scripts/toggle_cheatsheet.sh
+            $cheatsheet = noctalia msg panel-toggle jf/keybinds:panel
 
 
             #################

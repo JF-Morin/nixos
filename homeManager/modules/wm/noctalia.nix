@@ -82,10 +82,30 @@ in
     Install.WantedBy = [ "default.target" ];
   };
 
-  # Audio Switcher plugin
-  # Your own Noctalia panel to pick the audio output (Super+A in hyprland.nix).
-  home.file.".local/share/noctalia/plugins/jf/audio-switcher/plugin.toml".source =
+  ###############
+  ### PLUGINS ###
+  ###############
+  # Your own Noctalia plugins. Noctalia finds local plugins in
+  # ~/.local/share/noctalia/plugins/<name>/ (one folder per plugin, no author folder).
+
+  # Audio Switcher: panel to pick the audio output (Super+A).
+  home.file.".local/share/noctalia/plugins/audio-switcher/plugin.toml".source =
     ./noctalia-plugins/audio-switcher/plugin.toml;
-  home.file.".local/share/noctalia/plugins/jf/audio-switcher/panel.luau".source =
+  home.file.".local/share/noctalia/plugins/audio-switcher/panel.luau".source =
     ./noctalia-plugins/audio-switcher/panel.luau;
+
+  # Keybindings: the cheat sheet panel (Super+Shift+/).
+  home.file.".local/share/noctalia/plugins/keybinds/plugin.toml".source =
+    ./noctalia-plugins/keybinds/plugin.toml;
+  home.file.".local/share/noctalia/plugins/keybinds/panel.luau".source =
+    ./noctalia-plugins/keybinds/panel.luau;
+  # The list it shows: keybinds.toml converted to JSON at build time.
+  home.file.".local/share/noctalia/plugins/keybinds/keybinds.json".text =
+    builtins.toJSON (builtins.fromTOML (builtins.readFile ./keybinds.toml));
+
+  # Turn the plugins on (installed plugins stay off until enabled).
+  home.file.".config/noctalia/plugins.toml".text = ''
+    [plugins]
+    enabled = ["jf/audio-switcher", "jf/keybinds"]
+  '';
 }

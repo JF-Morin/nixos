@@ -1,0 +1,15 @@
+id           = "jf/keybinds"
+name         = "Keybindings"
+version      = "1.0.0"
+plugin_api   = 42
+author       = "jf"
+min_noctalia = "5.0.0"
+
+[[panel]]
+id         = "panel"
+entry      = "panel.luau"
+width      = 1600
+height     = "content"
+max_height = 900
+placement  = "floating"
+position   = "center"

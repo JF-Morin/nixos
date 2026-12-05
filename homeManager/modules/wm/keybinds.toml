@@ -1,4 +1,6 @@
-# Umbriel keybindings (set in umbriel.nix) — source of truth for the cheatsheet.
+# Keybindings shown in the Noctalia cheat sheet panel (Super+Shift+/). The binds themselves
+# are set in umbriel.nix: keep both in sync. Nix converts this file to JSON for the panel
+# (noctalia.nix), so changes show up after a rebuild.
 # Icon tokens: {super} {shift} {ctrl} {alt}
 #              {terminal} {browser} {folder} {files} {chart} {gear}
 #              {audio} {lock} {help} {mouse} {camera} {music}

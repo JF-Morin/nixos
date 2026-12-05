@@ -140,12 +140,6 @@ let
                 default_floating = true;
                 default_floating_size_px = { width = 800; height = 600; };
             }
-            # Your cheat sheet (Super+Shift+/) opens as a centred floating window.
-            {
-                match.app_id = "^cheatsheet$";
-                default_floating = true;
-                default_floating_size_px = { width = 900; height = 580; };
-            }
             # Picture-in-picture videos float in the bottom-right corner.
             {
                 match.title = "^(Picture-in-Picture|Picture in picture)$";
@@ -174,7 +168,7 @@ let
         #             4-finger swipe = workspace overview
         keybinds = {
             # --- Launch ---
-            "Mod+Shift+slash" = once "spawn $HOME/Projects/nixos/scripts/toggle_cheatsheet.sh";
+            "Mod+Shift+slash" = once "spawn noctalia msg panel-toggle jf/keybinds:panel";
             "Mod+Escape" = once "spawn noctalia msg panel-toggle session";
             "Mod+Space"  = once "spawn noctalia msg panel-toggle launcher";
             "Mod+T"      = once "spawn ghostty";
