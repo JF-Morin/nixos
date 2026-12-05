@@ -1,5 +1,6 @@
 # Login screen: Noctalia Greeter, matching the Noctalia desktop theme.
-{ pkgs, inputs, sysConfig, ... }:
+# Uses the module that ships with nixpkgs (services.displayManager.noctalia-greeter).
+{ pkgs, sysConfig, ... }:
 
 let
   # First user of this computer; their theme is copied to the login screen.
@@ -8,22 +9,23 @@ in
 {
   services.displayManager.noctalia-greeter = {
     enable  = true;
-    # The greeter program, from the noctalia-greeter flake input.
-    package = inputs.noctalia-greeter.packages.${pkgs.stdenv.hostPlatform.system}.default;
+
+    # Mouse cursor on the login screen.
+    cursorTheme = {
+      package = pkgs.adwaita-icon-theme;
+      name    = "Adwaita";
+    };
 
     settings = {
-      # Mouse cursor on the login screen.
-      cursor = {
-        path = pkgs.adwaita-icon-theme;
-        theme = "Adwaita";
-        size  = 24;
-      };
+      cursor.size = 24;
       # Keyboard layout for typing the password.
       keyboard.layout = "us";
+      # Session selected at startup (Hyprland can still be picked from the list).
+      session.default = "Umbriel";
     };
 
     # Users allowed to copy their wallpaper/colours to the login screen
     # without a password (`noctalia msg greeter-sync`, see noctalia.nix).
-    passwordless-sync-users = [ primaryUser ];
+    passwordlessSyncUsers = [ primaryUser ];
   };
 }

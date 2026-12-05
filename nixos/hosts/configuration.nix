@@ -64,11 +64,6 @@
     # One network drive per user and share: //<address>/<share> appears at ~/nasty/<share>.
     # Shares also connect in the background when the network comes up (modules/nas-mount.nix).
     fileSystems = builtins.listToAttrs (builtins.concatMap (user:
-        let
-          # Not used: the options below give names (uid=jf, gid=users) instead.
-          userUID = toString config.users.users.${user.username}.uid;
-          userGID = toString config.users.groups.users.gid;
-        in 
         map (share:{
             name = "/home/${user.username}/nasty/${share.name}";
             value = {
@@ -107,7 +102,7 @@
 
     # dconf: settings database used by GTK/GNOME apps (themes, app preferences).
     programs.dconf.enable = true;
-    # Polkit: lets normal apps ask for admin rights (e.g. mounting, power off).
+    # Polkit: lets normal apps ask for admin rights (e.g. mounting, power off, login-screen sync).
     security.polkit.enable = true;
     # D-Bus: the message bus apps and services use to talk to each other.
     services.dbus.enable = true;
@@ -169,6 +164,16 @@
     # Saves disk space by storing identical files only once.
     nix.settings.auto-optimise-store = true;
 
+    # Limit how much Nix compiles at once. By default it runs one build per CPU
+    # thread, each using every thread, which can run out of memory on big C++
+    # programs (Bambu Studio filled 31 GB RAM + 34 GB swap and was killed).
+    nix.settings.max-jobs = 4;   # Packages built at the same time
+    nix.settings.cores = 8;      # CPU threads each package build may use
+
+
+    # Luciole: Noctalia's file manager (tabs, split view, previews).
+    # Trash and network folders use GVfs (services.gvfs, enabled below).
+    programs.luciole.enable = true;
 
     # Flatpak
     # Lets you install sandboxed apps from Flathub (`flatpak install ...`).
@@ -186,10 +191,15 @@
 
     
     ########################################
-    # Hyprland
+    # Window managers (desktop sessions)
     ########################################
-    # Hyprland: the tiling window manager (the desktop itself).
-    # Its look and shortcuts are in homeManager/modules/wm/hyprland.nix.
+    # Umbriel: the default window manager (from the Noctalia project).
+    # Installs it, adds it to the login screen and sets up its screen-sharing portal.
+    # Its look and shortcuts are in homeManager/modules/wm/umbriel.nix.
+    programs.umbriel.enable = true;
+
+    # Hyprland: the previous window manager, kept as a backup session that can be
+    # picked on the login screen. Its settings are in homeManager/modules/wm/hyprland.nix.
     programs.hyprland = {
         enable = true;
         withUWSM = true;         # Start it through UWSM, which manages the session's services
@@ -281,6 +291,6 @@
     # this value at the release version of the first install of this system.
     # Before changing this value read the documentation for this option
     # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
-    system.stateVersion = "26.05"; # Did you read the comment?
+    system.stateVersion = "26.11"; # Did you read the comment?
 
 }

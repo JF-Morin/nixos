@@ -1,6 +1,6 @@
-# Hyprland: the tiling window manager. The whole hyprland.conf is written below
-# (monitors, startup apps, look, animations, keyboard shortcuts).
-# The cheat sheet (Super+Shift+/) reads keybinds.toml: update it with the shortcuts.
+# Hyprland: the previous window manager, kept as a backup session (pick it on the
+# login screen). The default is now Umbriel (umbriel.nix). The whole hyprland.conf
+# is written below (monitors, startup apps, look, animations, keyboard shortcuts).
 { config, pkgs, lib, sysConfig, ... }:
 
 {
@@ -15,21 +15,6 @@
         # handles session targets, so HM's own systemd wiring is not needed.
         systemd.enable = false;
     };
-
-    # On rebuild, print a reminder when this file changed since the last rebuild,
-    # so keybinds.toml (the cheat sheet) can be kept in sync.
-    home.activation.cheatsheetReminder = lib.hm.dag.entryAfter ["writeBoundary"] ''
-        HASH_FILE="$HOME/.local/state/hyprland-nix.hash"
-        HYPRLAND_NIX="$HOME/Projects/nixos/homeManager/modules/wm/hyprland.nix"
-        CURRENT_HASH=$(${pkgs.coreutils}/bin/sha256sum "$HYPRLAND_NIX" | ${pkgs.coreutils}/bin/cut -d' ' -f1)
-        STORED_HASH=$(cat "$HASH_FILE" 2>/dev/null || true)
-
-        if [ "$CURRENT_HASH" != "$STORED_HASH" ]; then
-            printf "\n  \033[1;33m>> hyprland.nix changed — if you updated keybinds, ask Claude to update homeManager/modules/wm/keybinds.toml\033[0m\n\n"
-            mkdir -p "$(dirname "$HASH_FILE")"
-            echo "$CURRENT_HASH" > "$HASH_FILE"
-        fi
-    '';
 
     # ~/.config/hypr/hyprland.conf. The monitor line differs between desktop and laptop.
     # Colours and window rules from Noctalia are added by the `source =` line at the end.
@@ -63,8 +48,6 @@
             #################
             exec-once = dbus-update-activation-environment --systemd DISPLAY HYPRLAND_INSTANCE_SIGNATURE WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE
             exec-once = systemctl --user stop hyprland-session.target && systemctl --user start hyprland-session.target
-            exec-once = noctalia
-            exec-once = sleep 3 && noctalia msg templates-apply && noctalia msg greeter-sync
 
 
             #############################

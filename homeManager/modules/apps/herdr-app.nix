@@ -123,8 +123,8 @@ in {
 
   # Background service that runs herdr-notify after login and restarts it if it stops.
   systemd.user.services.herdr-notify = {
-    # default.target, not graphical-session.target: this session never
-    # activates the graphical targets. The program finds Hyprland itself.
+    # default.target, not graphical-session.target, so it runs in any session.
+    # The program finds the running compositor (Umbriel or Hyprland) itself.
     Unit.Description = "Desktop notifications for herdr agents";
     Service = {
       ExecStart = "${herdr-notify}/bin/herdr-notify";

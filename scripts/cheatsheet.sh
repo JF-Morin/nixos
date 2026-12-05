@@ -63,7 +63,7 @@ def main() -> None:
 
     lines: list[str] = []
     lines.append(f"\n  {B}┌──────────────────────────────────────────────────────────────┐{R}")
-    lines.append(f"  {B}│                    HYPRLAND  KEYBINDINGS                     │{R}")
+    lines.append(f"  {B}│                    UMBRIEL  KEYBINDINGS                      │{R}")
     lines.append(f"  {B}└──────────────────────────────────────────────────────────────┘{R}")
 
     for section in data["section"]:

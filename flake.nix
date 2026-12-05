@@ -16,15 +16,16 @@
     inputs = {
 
         # Nixpkgs: the package collection and NixOS modules.
-        # "release-26.05" is the stable branch; "unstable" has newer versions
-        # and is only used for a few packages (see pkgs-unstable below).
-        nixpkgs.url = "github:nixos/nixpkgs/release-26.05";
+        # "nixos-26.11" is the stable 26.11 channel (tested, with prebuilt packages);
+        # "unstable" has newer versions and is only used for a few packages
+        # (see pkgs-unstable below).
+        nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
         nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
         # Home-manager: manages the user's own apps and dotfiles (~/.config).
         # Its version must match the nixpkgs release above.
         home-manager = {
-            url = "github:nix-community/home-manager/release-26.05";
+            url = "github:nix-community/home-manager/release-26.11";
             inputs.nixpkgs.follows = "nixpkgs";
         };
 
@@ -34,15 +35,10 @@
             inputs.nixpkgs.follows = "nixpkgs";
         };
 
-        # Noctalia: the desktop shell (bar, launcher, notifications, lock screen).
-        noctalia = {
-            url = "github:noctalia-dev/noctalia";
-            inputs.nixpkgs.follows = "nixpkgs";
-        };
-
-        # Noctalia Greeter: the login screen (separate project).
-        noctalia-greeter = {
-            url = "github:noctalia-dev/noctalia-greeter";
+        # Luciole: Noctalia's file manager. Not in nixpkgs yet; pinned to its
+        # stable release (change the tag to upgrade).
+        luciole = {
+            url = "github:noctalia-dev/luciole/v1.0.0";
             inputs.nixpkgs.follows = "nixpkgs";
         };
 
@@ -56,7 +52,7 @@
     # -------------------------------------------------------------------------
     # Outputs: what this flake produces, one NixOS system per computer.
     # -------------------------------------------------------------------------
-    outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, noctalia, ... } @ inputs:
+    outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, ... } @ inputs:
         let
             # --- Settings --- #
             # Plain data files describing the computers, users and NAS shares.
@@ -103,11 +99,8 @@
                         # Configuration (common config file)
                         ./nixos/hosts/configuration.nix
 
-                        # Noctalia shell
-                        inputs.noctalia.nixosModules.default
-
-                        # Noctalia Greeter (provides services.displayManager.noctalia-greeter)
-                        inputs.noctalia-greeter.nixosModules.default
+                        # Luciole file manager (provides programs.luciole)
+                        inputs.luciole.nixosModules.default
 
                         # Home-Manager
                         # Run home-manager as part of the system rebuild, so one

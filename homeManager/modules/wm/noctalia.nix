@@ -3,7 +3,8 @@
 { config, pkgs, inputs, ... }:
 
 let
-  noctalia = inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  # The Noctalia package from nixpkgs (same one the system installs).
+  noctalia = pkgs.noctalia;
 in
 {
   # Deploy custom palettes
@@ -48,11 +49,21 @@ in
     output_path = "$XDG_CONFIG_HOME/herdr-app/themes/noctalia.json"
   '';
 
-  # Service: applies all templates and syncs greeter when Noctalia theme changes
+  # Extra Noctalia setting (Noctalia reads every *.toml in ~/.config/noctalia).
+  # Noctalia runs as a systemd service now: launch apps as their own systemd
+  # services too, so they keep running when Noctalia restarts or updates.
+  home.file.".config/noctalia/systemd.toml".text = ''
+    [shell]
+    launch_apps_as_systemd_services = true
+  '';
+
+  # Service: applies all templates and syncs the login screen at every login
+  # (graphical-session.target) and whenever the Noctalia theme changes (path unit below).
   systemd.user.services.noctalia-theme-sync = {
     Unit = {
-      Description = "Apply Noctalia templates and sync greeter on theme change";
-      After = [ "graphical-session.target" ];
+      Description = "Apply Noctalia templates and sync greeter on login and theme change";
+      # Run after the Noctalia service has started; retried below until it answers.
+      After = [ "graphical-session.target" "noctalia.service" ];
     };
     Service = {
       Type       = "oneshot";

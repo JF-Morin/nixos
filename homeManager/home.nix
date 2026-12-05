@@ -12,7 +12,7 @@
     home.homeDirectory = "/home/" + user.username;
     # Home-manager release this setup was first created with. Like
     # system.stateVersion, leave it unchanged even after upgrading.
-    home.stateVersion = "26.05"; # Please read the comment before changing.
+    home.stateVersion = "26.11"; # Please read the comment before changing.
 
 
     #################################################
@@ -82,10 +82,7 @@
         nautilus # File explorer
         pavucontrol # Detailed volume and audio device settings
 
-        # Noctalia
-        # Desktop shell: bar, launcher, notifications, lock screen
-        inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
-
+        # (Noctalia itself is installed system-wide by programs.noctalia in nixos/modules/noctalia.nix)
 
     ]
         # Packages for "desktop"

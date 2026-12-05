@@ -1,9 +1,10 @@
-# Desktop: window manager and shell.
+# Desktop: window managers and shell.
 { config, pkgs, ... } :
 
 {
     imports = [
-        ./hyprland.nix  # Window manager: layout, look, keyboard shortcuts
+        ./umbriel.nix   # Window manager (default): layout, look, keyboard shortcuts
+        ./hyprland.nix  # Previous window manager, kept as a backup session
         ./noctalia.nix  # Desktop shell: themes, colour templates, plugins
     ];
 }
