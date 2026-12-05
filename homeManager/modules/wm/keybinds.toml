@@ -56,11 +56,19 @@ desc = "{help} Toggle this cheatsheet"
 
 [[section.bind]]
 key  = "{super} + h  or  ←"
-desc = "Previous workspace"
+desc = "Window left (or prev workspace)"
 
 [[section.bind]]
 key  = "{super} + l  or  →"
-desc = "Next workspace"
+desc = "Window right (or next workspace)"
+
+[[section.bind]]
+key  = "{super} + k  or  ↑"
+desc = "Window up (or prev workspace)"
+
+[[section.bind]]
+key  = "{super} + j  or  ↓"
+desc = "Window down (or next workspace)"
 
 [[section.bind]]
 key  = "{super} + 1 ... 0"
@@ -92,7 +100,7 @@ desc = "Move window to workspace N"
 
 
 [[section]]
-title = "{super} + {ctrl}  Super+Ctrl — Control Focus"
+title = "{super} + {ctrl}  Super+Ctrl — Focus (this workspace only)"
 
 [[section.bind]]
 key  = "{super} + {ctrl} + h  or  ←"

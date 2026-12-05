@@ -27,6 +27,38 @@ let
             { name = "Mod+Shift+${key}"; value = "window-move-to-workspace ${toString n}"; }
         ]) (lib.range 1 10));
 
+    # Super+Left/Right (H/L): focus the next window left or right; at the end of the
+    # strip, go to the neighbouring workspace and focus its nearest window instead
+    # (its first window going right, its last going left).
+    # Umbriel has no built-in action for this sideways (only up/down), so this
+    # script tries the move and checks whether the focused window changed.
+    focusOrWorkspace = pkgs.writeShellApplication {
+        name = "umbriel-focus-or-workspace";
+        runtimeInputs = [ pkgs.umbriel pkgs.jq ];
+        text = ''
+            dir="$1"   # left or right
+            window()    { umbriel focused-window --json 2>/dev/null | jq -r '.id // empty' 2>/dev/null || true; }
+            workspace() { umbriel workspaces --json | jq -r '.[] | select(.focused) | .id'; }
+
+            before=$(window)
+            if [ -n "$before" ]; then
+                umbriel msg "window-focus-$dir"
+                [ "$(window)" != "$before" ] && exit 0   # moved within this workspace
+            fi
+
+            # At the edge (or empty workspace): switch workspace, if there is one.
+            ws=$(workspace)
+            if [ "$dir" = right ]; then
+                umbriel msg workspace-next
+                [ "$(workspace)" != "$ws" ] && umbriel msg column-focus-first
+            else
+                umbriel msg workspace-previous
+                [ "$(workspace)" != "$ws" ] && umbriel msg column-focus-last
+            fi
+            exit 0
+        '';
+    };
+
     settings = {
 
         ##################
@@ -179,7 +211,7 @@ let
             "Mod+Space"  = once "spawn noctalia msg panel-toggle launcher";
             "Mod+T"      = once "spawn ghostty";
             "Mod+B"      = once "spawn zen";
-            "Mod+E"      = once "spawn nautilus";
+            "Mod+E"      = once "spawn luciole";
             "Mod+Y"      = once "spawn ghostty -e yazi";
             "Mod+R"      = once "spawn herdr-app";
             "Mod+C"      = once "spawn noctalia msg panel-toggle control-center";
@@ -191,11 +223,17 @@ let
             "Shift+Print" = once "spawn noctalia msg screenshot-fullscreen";
             "Ctrl+Print"  = once "spawn noctalia msg screenshot-annotate";
 
-            # --- Workspaces: Super = go to ---
-            "Mod+H"     = "workspace-previous";
-            "Mod+L"     = "workspace-next";
-            "Mod+Left"  = "workspace-previous";
-            "Mod+Right" = "workspace-next";
+            # --- Super = go to: next/previous window, crossing into the
+            #     neighbouring workspace at the end (see focusOrWorkspace above) ---
+            "Mod+H"     = "spawn ${lib.getExe focusOrWorkspace} left";
+            "Mod+L"     = "spawn ${lib.getExe focusOrWorkspace} right";
+            "Mod+Left"  = "spawn ${lib.getExe focusOrWorkspace} left";
+            "Mod+Right" = "spawn ${lib.getExe focusOrWorkspace} right";
+            # Up/down: window above/below in the column, or the previous/next workspace at the edge.
+            "Mod+K"     = "window-focus-or-workspace-up";
+            "Mod+J"     = "window-focus-or-workspace-down";
+            "Mod+Up"    = "window-focus-or-workspace-up";
+            "Mod+Down"  = "window-focus-or-workspace-down";
             # (Mod+1..0 and Mod+Shift+1..0 are added from workspaceKeys below.)
             "Mod+S" = once "scratchpad-toggle";    # Hyprland "special workspace"
             "Mod+WheelDown" = { action = "workspace-next";     cooldown_ms = 150; };

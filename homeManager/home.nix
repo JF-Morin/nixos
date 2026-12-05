@@ -79,7 +79,6 @@
 
         # Hyprland
         libnotify # for notifications (notify-send)
-        nautilus # File explorer
         pavucontrol # Detailed volume and audio device settings
 
         # (Noctalia itself is installed system-wide by programs.noctalia in nixos/modules/noctalia.nix)
@@ -109,7 +108,7 @@
         enable = true;
     };
 
-    # Theme and font for GTK apps (Nautilus, GIMP, ...).
+    # Theme and font for GTK apps (GIMP, pavucontrol, ...).
     gtk = {
         enable = true;
         theme = {
@@ -153,6 +152,9 @@
             "image/gif" = "zen.desktop";
             "image/svg+xml" = "zen.desktop";
             "image/avif" = "zen.desktop";
+
+            # Folders: open in Luciole (Noctalia's file manager, installed in configuration.nix)
+            "inode/directory" = "dev.noctalia.luciole.desktop";
         };
     };
 

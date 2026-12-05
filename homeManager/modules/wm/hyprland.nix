@@ -14,6 +14,11 @@
         # Config is managed via xdg.configFile below; UWSM (withUWSM = true)
         # handles session targets, so HM's own systemd wiring is not needed.
         systemd.enable = false;
+        # Don't let home-manager set up portals: it would point the portal service
+        # at a folder holding only Hyprland's portal, hiding Umbriel's (screen
+        # sharing), GTK's and Luciole's (file picker) in every session.
+        # The system config (xdg.portal in configuration.nix) handles all of them.
+        portalPackage = null;
     };
 
     # ~/.config/hypr/hyprland.conf. The monitor line differs between desktop and laptop.
@@ -33,7 +38,7 @@
             ### MY PROGRAMS ###
             ###################
             $terminal = ghostty
-            $fileManager = nautilus
+            $fileManager = luciole
             $launcher = noctalia msg panel-toggle launcher
             $session = noctalia msg panel-toggle session
             $control_center = noctalia msg panel-toggle control-center
