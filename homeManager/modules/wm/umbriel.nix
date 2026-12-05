@@ -60,7 +60,7 @@ let
         ]; }
 
         { title = "Move windows"; icon = "arrows-exchange"; binds = [
-            { keys = [ "Mod+Shift+Q" ];                action = "window-close";                      desc = "Close window"; icon = "x"; once = true; }
+            { keys = [ "Mod+Q" ];                      action = "window-close";                      desc = "Close window"; icon = "x"; once = true; }
             { keys = [ "Mod+Shift+H" "Mod+Shift+Left" ];  action = "column-move-left";               desc = "Move window left"; }
             { keys = [ "Mod+Shift+L" "Mod+Shift+Right" ]; action = "column-move-right";              desc = "Move window right"; }
             { keys = [ "Mod+Shift+K" "Mod+Shift+Up" ];    action = "window-move-to-workspace-previous"; desc = "Move window to previous workspace"; }

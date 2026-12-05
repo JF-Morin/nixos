@@ -201,7 +201,7 @@
             bind = $mainMod, mouse_up, workspace, e-1
 
             # --- Super+Shift = shift window to workspace ---
-            bind = $mainMod SHIFT, Q, killactive,
+            bind = $mainMod, Q, killactive,
             bind = $mainMod SHIFT, h, movetoworkspace, -1
             bind = $mainMod SHIFT, l, movetoworkspace, +1
             bind = $mainMod SHIFT, left, movetoworkspace, -1
