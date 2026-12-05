@@ -27,38 +27,6 @@ let
             { name = "Mod+Shift+${key}"; value = "window-move-to-workspace ${toString n}"; }
         ]) (lib.range 1 10));
 
-    # Super+Left/Right (H/L): focus the next window left or right; at the end of the
-    # strip, go to the neighbouring workspace and focus its nearest window instead
-    # (its first window going right, its last going left).
-    # Umbriel has no built-in action for this sideways (only up/down), so this
-    # script tries the move and checks whether the focused window changed.
-    focusOrWorkspace = pkgs.writeShellApplication {
-        name = "umbriel-focus-or-workspace";
-        runtimeInputs = [ pkgs.umbriel pkgs.jq ];
-        text = ''
-            dir="$1"   # left or right
-            window()    { umbriel focused-window --json 2>/dev/null | jq -r '.id // empty' 2>/dev/null || true; }
-            workspace() { umbriel workspaces --json | jq -r '.[] | select(.focused) | .id'; }
-
-            before=$(window)
-            if [ -n "$before" ]; then
-                umbriel msg "window-focus-$dir"
-                [ "$(window)" != "$before" ] && exit 0   # moved within this workspace
-            fi
-
-            # At the edge (or empty workspace): switch workspace, if there is one.
-            ws=$(workspace)
-            if [ "$dir" = right ]; then
-                umbriel msg workspace-next
-                [ "$(workspace)" != "$ws" ] && umbriel msg column-focus-first
-            else
-                umbriel msg workspace-previous
-                [ "$(workspace)" != "$ws" ] && umbriel msg column-focus-last
-            fi
-            exit 0
-        '';
-    };
-
     settings = {
 
         ##################
@@ -159,7 +127,7 @@ let
             # Blur behind every (see-through) window.
             { blur = true; }
             # Unfocused windows are 80% opaque, the focused one solid.
-            { match.is_focused = false; opacity = 0.8; }
+            { match.is_focused = false; opacity = 0.7; }
             { match.is_focused = true;  opacity = 1.0; }
             # Noctalia's settings window and screen-share picker open floating.
             {
@@ -223,17 +191,17 @@ let
             "Shift+Print" = once "spawn noctalia msg screenshot-fullscreen";
             "Ctrl+Print"  = once "spawn noctalia msg screenshot-annotate";
 
-            # --- Super = go to: next/previous window, crossing into the
-            #     neighbouring workspace at the end (see focusOrWorkspace above) ---
-            "Mod+H"     = "spawn ${lib.getExe focusOrWorkspace} left";
-            "Mod+L"     = "spawn ${lib.getExe focusOrWorkspace} right";
-            "Mod+Left"  = "spawn ${lib.getExe focusOrWorkspace} left";
-            "Mod+Right" = "spawn ${lib.getExe focusOrWorkspace} right";
-            # Up/down: window above/below in the column, or the previous/next workspace at the edge.
-            "Mod+K"     = "window-focus-or-workspace-up";
-            "Mod+J"     = "window-focus-or-workspace-down";
-            "Mod+Up"    = "window-focus-or-workspace-up";
-            "Mod+Down"  = "window-focus-or-workspace-down";
+            # --- Super = go to ---
+            # Left/right: previous/next window in the strip (same workspace).
+            "Mod+H"     = "window-focus-left";
+            "Mod+L"     = "window-focus-right";
+            "Mod+Left"  = "window-focus-left";
+            "Mod+Right" = "window-focus-right";
+            # Up/down: previous/next workspace (workspaces are stacked vertically).
+            "Mod+K"     = "workspace-previous";
+            "Mod+J"     = "workspace-next";
+            "Mod+Up"    = "workspace-previous";
+            "Mod+Down"  = "workspace-next";
             # (Mod+1..0 and Mod+Shift+1..0 are added from workspaceKeys below.)
             "Mod+S" = once "scratchpad-toggle";    # Hyprland "special workspace"
             "Mod+WheelDown" = { action = "workspace-next";     cooldown_ms = 150; };
@@ -241,10 +209,16 @@ let
 
             # --- Super+Shift = shift window to workspace ---
             "Mod+Shift+Q"     = once "window-close";
-            "Mod+Shift+H"     = "window-move-to-workspace-previous";
-            "Mod+Shift+L"     = "window-move-to-workspace-next";
-            "Mod+Shift+Left"  = "window-move-to-workspace-previous";
-            "Mod+Shift+Right" = "window-move-to-workspace-next";
+            # Left/right: move the window's column left/right in the strip.
+            "Mod+Shift+H"     = "column-move-left";
+            "Mod+Shift+L"     = "column-move-right";
+            "Mod+Shift+Left"  = "column-move-left";
+            "Mod+Shift+Right" = "column-move-right";
+            # Up/down: send the window to the previous/next workspace.
+            "Mod+Shift+K"     = "window-move-to-workspace-previous";
+            "Mod+Shift+J"     = "window-move-to-workspace-next";
+            "Mod+Shift+Up"    = "window-move-to-workspace-previous";
+            "Mod+Shift+Down"  = "window-move-to-workspace-next";
             "Mod+Shift+S"     = once "window-move-to-scratchpad";
 
             # --- Super+Ctrl = control focus ---
