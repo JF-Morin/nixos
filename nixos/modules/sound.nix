@@ -15,4 +15,7 @@
         # jack.enable option is deprecated since 26.11).
         wireplumber.enable = true;   # Picks devices and routes audio (e.g. switch to headphones)
     };
+
+    # Provides the `pw-jack` command for running JACK apps through PipeWire.
+    environment.systemPackages = [ pkgs.pipewire.jack ];
 }
