@@ -82,6 +82,10 @@ let
 
         # Width = the column, height = the window inside its column.
         { title = "Resize"; icon = "arrows-diagonal"; binds = [
+            { keys = [ "Mod+F" ];       action = "window-toggle-maximize";           desc = "Full width on / off";  once = true; }
+            { keys = [ "Mod+W" ];       action = "window-cycle-primary-extent";      desc = "Width: ⅓ → ½ → ⅔ → full";      once = true; }
+            { keys = [ "Mod+Shift+W" ]; action = "window-cycle-primary-extent-back"; desc = "Width: full → ⅔ → ½ → ⅓";      once = true; }
+            { keys = [ "Mod+Shift+F" ]; action = "window-toggle-fullscreen";         desc = "Fullscreen on / off (covers the bar)"; once = true; }
             { keys = [ "Mod+Alt+H" "Mod+Alt+Left" ];  action = "window-modify-primary-extent -0.02";   desc = "Narrower column"; }
             { keys = [ "Mod+Alt+L" "Mod+Alt+Right" ]; action = "window-modify-primary-extent +0.02";   desc = "Wider column"; }
             { keys = [ "Mod+Alt+K" "Mod+Alt+Up" ];    action = "window-modify-secondary-extent -0.02"; desc = "Shorter window"; }
@@ -253,11 +257,12 @@ let
             mode = "scrolling";
             # 8 px between windows and around the screen edges.
             gap = 8;
-            # Preset column widths (third, half, two-thirds of the screen) for the
-            # window-cycle-primary-extent action (not bound to a key yet).
-            extent_presets = [ 0.333 0.5 0.667 ];
-            # New windows start at half the screen width.
-            scrolling.default_extent_fraction = 0.5;
+            # Preset column widths (third, half, two-thirds, full),
+            # cycled by Super+W / Super+Shift+W.
+            extent_presets = [ 0.333 0.5 0.667 1.0 ];
+            # New windows fill the screen width (small tools float instead, see
+            # window rules). Super+W makes one narrower to fit others beside it.
+            scrolling.default_extent_fraction = 1.0;
         };
 
         #############
@@ -292,6 +297,23 @@ let
                 match.app_id = "^dev.noctalia.UmbrielSharePicker$";
                 default_floating = true;
                 default_floating_size_px = { width = 800; height = 600; };
+            }
+            # Small tool windows pop up floating and centred, like dialogs.
+            {
+                match.app_id = [
+                    "^org.pulseaudio.pavucontrol$"       # Volume control
+                    "^nvidia-settings$"                  # NVIDIA Settings
+                    "^org.kicad.pcbcalculator$"          # KiCad calculator tools
+                    "^org.kicad.bitmap2component$"       # KiCad image converter
+                ];
+                default_floating = true;
+                default_floating_size_px = { width = 1000; height = 700; };
+            }
+            {
+                # Proton VPN (its window name depends on how it is started).
+                match.app_id = [ "^proton.vpn.app.gtk$" "^.protonvpn-app-wrapped$" ];
+                default_floating = true;
+                default_floating_size_px = { width = 450; height = 750; };
             }
             # Picture-in-picture videos float in the bottom-right corner.
             {
