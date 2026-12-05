@@ -94,14 +94,7 @@ in
   home.file.".local/share/noctalia/plugins/audio-switcher/panel.luau".source =
     ./noctalia-plugins/audio-switcher/panel.luau;
 
-  # Keybindings: the cheat sheet panel (Super+Shift+/).
-  home.file.".local/share/noctalia/plugins/keybinds/plugin.toml".source =
-    ./noctalia-plugins/keybinds/plugin.toml;
-  home.file.".local/share/noctalia/plugins/keybinds/panel.luau".source =
-    ./noctalia-plugins/keybinds/panel.luau;
-  # The list it shows: keybinds.toml converted to JSON at build time.
-  home.file.".local/share/noctalia/plugins/keybinds/keybinds.json".text =
-    builtins.toJSON (builtins.fromTOML (builtins.readFile ./keybinds.toml));
+  # Keybindings: the keybinds panel (Super+Shift+/) is installed by keybinds-panel.nix.
 
   # Turn the plugins on (installed plugins stay off until enabled).
   home.file.".config/noctalia/plugins.toml".text = ''
