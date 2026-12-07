@@ -6,6 +6,9 @@ return {
     branch = "feature/UnifiedWindow",
     dependencies = "nvzone/volt",
     cmd = { "Typr", "TyprStats", "TyprLessons" },
+    keys = {
+        { "<leader>tt", "<cmd>Typr<cr>", desc = "Typr" },
+    },
     opts = {
         on_attach = function()
             -- mini.pairs would insert closing brackets/quotes while typing
