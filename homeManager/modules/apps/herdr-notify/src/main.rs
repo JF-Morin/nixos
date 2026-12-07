@@ -4,6 +4,9 @@
 //! D-Bus) when an agent needs you or finishes, unless the Herdr window is
 //! the focused one. Herdr plays its own sound; we only play one when the
 //! Herdr window isn't open at all.
+//!
+//! Works with Umbriel (asked through the `umbriel` command) and Hyprland
+//! (through `hyprctl`), whichever compositor is running.
 
 use std::collections::HashMap;
 use std::env;
@@ -250,21 +253,87 @@ fn hypr(what: &str) -> Value {
         .unwrap_or(Value::Null)
 }
 
+/// Socket of the running Umbriel session, if any. Like Hyprland, Umbriel may
+/// start after this service, so look for the newest
+/// $XDG_RUNTIME_DIR/umbriel-<display>.sock each time.
+fn umbriel_socket() -> Option<std::path::PathBuf> {
+    let dir = env::var("XDG_RUNTIME_DIR").ok()?;
+    std::fs::read_dir(dir)
+        .ok()?
+        .flatten()
+        .filter(|e| {
+            let name = e.file_name();
+            let name = name.to_string_lossy();
+            name.starts_with("umbriel-") && name.ends_with(".sock")
+        })
+        .max_by_key(|e| e.metadata().and_then(|m| m.modified()).ok())
+        .map(|e| e.path())
+}
+
+/// `umbriel <args> --json`, unwrapped from its `{"ok": ...}` reply.
+fn umbriel(socket: &std::path::Path, args: &[&str]) -> Value {
+    let reply: Value = Command::new("umbriel")
+        .args(args)
+        .arg("--json")
+        .env("UMBRIEL_SOCKET", socket)
+        .output()
+        .ok()
+        .and_then(|o| serde_json::from_slice(&o.stdout).ok())
+        .unwrap_or(Value::Null);
+    match reply {
+        Value::Object(mut obj) if obj.contains_key("ok") => obj.remove("ok").unwrap_or(Value::Null),
+        other => other,
+    }
+}
+
+/// The Herdr window in Umbriel's window list, if it's open.
+fn umbriel_herdr_window(socket: &std::path::Path) -> Option<Value> {
+    umbriel(socket, &["windows"])
+        .as_array()?
+        .iter()
+        .find(|w| w["app_id"] == HERDR_CLASS)
+        .cloned()
+}
+
 fn herdr_focused() -> bool {
-    hypr("activewindow")["class"] == HERDR_CLASS
+    match umbriel_socket() {
+        Some(socket) => umbriel(&socket, &["focused-window"])["app_id"] == HERDR_CLASS,
+        None => hypr("activewindow")["class"] == HERDR_CLASS,
+    }
 }
 
 fn herdr_open() -> bool {
-    hypr("clients")
-        .as_array()
-        .is_some_and(|cs| cs.iter().any(|c| c["class"] == HERDR_CLASS))
+    match umbriel_socket() {
+        Some(socket) => umbriel_herdr_window(&socket).is_some(),
+        None => hypr("clients")
+            .as_array()
+            .is_some_and(|cs| cs.iter().any(|c| c["class"] == HERDR_CLASS)),
+    }
 }
 
 fn open_agent(address: &str) {
-    let _ = hyprctl()
-        .args(["dispatch", "focuswindow", &format!("class:{HERDR_CLASS}")])
-        .stdout(Stdio::null())
-        .status();
+    match umbriel_socket() {
+        Some(socket) => {
+            if let Some(window) = umbriel_herdr_window(&socket) {
+                // The id may be a string or a number depending on the version.
+                let id = match &window["id"] {
+                    Value::String(id) => id.clone(),
+                    other => other.to_string(),
+                };
+                let _ = Command::new("umbriel")
+                    .args(["msg", "window-focus", &id])
+                    .env("UMBRIEL_SOCKET", &socket)
+                    .stdout(Stdio::null())
+                    .status();
+            }
+        }
+        None => {
+            let _ = hyprctl()
+                .args(["dispatch", "focuswindow", &format!("class:{HERDR_CLASS}")])
+                .stdout(Stdio::null())
+                .status();
+        }
+    }
     let args = serde_json::json!({ "terminal": address }).to_string();
     let _ = Command::new("herdr-app")
         .args(["do", "agent.focus", &args])

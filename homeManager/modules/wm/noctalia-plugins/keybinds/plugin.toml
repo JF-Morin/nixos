@@ -1,0 +1,17 @@
+id           = "jf/keybinds"
+name         = "Keybindings"
+version      = "2.0.0"
+plugin_api   = 42
+author       = "jf"
+min_noctalia = "5.0.0"
+
+[[panel]]
+id             = "panel"
+entry          = "panel.luau"
+width          = 1600
+height         = 880
+placement      = "floating"
+position       = "center"
+# Type in the search box right away; Ctrl+Tab / Ctrl+Shift+Tab switch apps.
+keyboard_focus = "exclusive"
+capture_keys   = ["ctrl+tab", "ctrl+shift+tab"]

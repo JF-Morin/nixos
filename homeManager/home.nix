@@ -1,3 +1,7 @@
+# =============================================================================
+# home.nix: the user's own setup (apps, themes, dotfiles), managed by home-manager.
+# Applied to every user unless they have their own homeManager/<name>.home.nix.
+# =============================================================================
 { config, pkgs, pkgs-unstable, inputs, user, sysConfig, ... }:
 
 {
@@ -6,17 +10,19 @@
     #################################################
     home.username = user.username;
     home.homeDirectory = "/home/" + user.username;
-    home.stateVersion = "26.05"; # Please read the comment before changing.
+    # Home-manager release this setup was first created with. Like
+    # system.stateVersion, leave it unchanged even after upgrading.
+    home.stateVersion = "26.11"; # Please read the comment before changing.
 
 
     #################################################
     # Import modules
     #################################################
     imports = [
-        ./modules/dev
-        ./modules/terminal
-        ./modules/wm
-        ./modules/apps
+        ./modules/dev       # Programming tools, git, editors
+        ./modules/terminal  # Shell, prompt, terminal app
+        ./modules/wm        # Hyprland and the Noctalia desktop shell
+        ./modules/apps      # Apps with custom settings (Zen browser, Herdr)
     ];
 
     #################################################
@@ -25,17 +31,18 @@
     # Base packages
     home.packages = with pkgs; [
         # Applications
-        obsidian
-        vlc
-        gimp-with-plugins
-        inkscape-with-extensions
-        brave
-        discord
-        steam
-        libreoffice
-        kicad
+        obsidian                  # Notes (Markdown)
+        vlc                       # Video and music player
+        gimp-with-plugins         # Photo editing
+        inkscape-with-extensions  # Vector drawing (SVG)
+        brave                     # Web browser (Chromium-based)
+        discord                   # Chat
+        steam                     # Games (also enabled system-wide in configuration.nix)
+        libreoffice               # Office suite (documents, spreadsheets, slides)
+        kicad                     # Electronics circuit and PCB design
         #firefox
-        blender
+        blender                   # 3D modelling and rendering
+        # Zen browser (Firefox-based), the default browser
         inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
 
         # Terminal
@@ -49,45 +56,43 @@
         ripgrep-all # Ripgrep, with PDF, doc, zip etc
 
         # Networking
-        tailscale # VPN service
+        tailscale # VPN service (the `tailscale` command; the service is in configuration.nix)
         nmap # Network mapping
         proton-vpn # Proton VPN
+        rustdesk # Remote desktop client
 
         # Tools
-        flatpak
+        flatpak # Install apps from Flathub
         fzf #fuzzy finder
-        unzip
-        gzip
+        unzip # Extract .zip files
+        gzip # Compress/extract .gz files
         ffmpeg # Image/Video compression, convertion, etc
         btop # Interactive process viewer
-        wget
-        curl
+        wget # Download files from the command line
+        curl # Download files and test web APIs
         glow # Terminal markdown viewer
-        imagemagick
-        webp-pixbuf-loader
+        imagemagick # Convert and edit images from the command line
+        webp-pixbuf-loader # Lets GTK apps show .webp images (e.g. wallpapers)
 
         # AI tool's
-        pkgs-unstable.claude-code
+        pkgs-unstable.claude-code # Claude Code (newest version from unstable)
 
         # Hyprland
         libnotify # for notifications (notify-send)
-        nautilus # File explorer
-        pavucontrol
+        pavucontrol # Detailed volume and audio device settings
 
-        # Noctalia
-        inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
-
+        # (Noctalia itself is installed system-wide by programs.noctalia in nixos/modules/noctalia.nix)
 
     ]
         # Packages for "desktop"
         ++ pkgs.lib.optionals (sysConfig.system.name == "desktop")[
-            freecad-wayland
+            freecad-wayland # 3D CAD modelling
             # 3D printer slicer; renders through Mesa Zink to avoid a blank 3D view on NVIDIA
             (pkgs-unstable.bambu-studio.override { withNvidiaGLWorkaround = true; })
         ]
         # Packages for "laptop"
         ++ pkgs.lib.optionals (sysConfig.system.name == "laptop")[
-            brightnessctl
+            brightnessctl # Screen brightness keys
             bambu-studio # 3D printer slicer
         ];
 
@@ -98,10 +103,12 @@
         options   = "--delete-older-than 30d";
     };
 
+    # Make Qt apps follow the system theme.
     qt = {
         enable = true;
     };
 
+    # Theme and font for GTK apps (GIMP, pavucontrol, ...).
     gtk = {
         enable = true;
         theme = {
@@ -124,6 +131,7 @@
         text  = ''@import url("noctalia.css");'';
     };
 
+    # Default apps for opening links and files.
     xdg.mimeApps = {
         enable = true;
         defaultApplications = {
@@ -144,6 +152,9 @@
             "image/gif" = "zen.desktop";
             "image/svg+xml" = "zen.desktop";
             "image/avif" = "zen.desktop";
+
+            # Folders: open in Luciole (Noctalia's file manager, installed in configuration.nix)
+            "inode/directory" = "dev.noctalia.luciole.desktop";
         };
     };
 
@@ -154,29 +165,33 @@
         # ".screenrc".source = dotfiles/screenrc;
     };
 
+    # Environment variables for this user (none yet).
     home.sessionVariables = {
         # EDITOR = "emacs";
     };
 
+    # Spotify, themed and extended with Spicetify.
     programs.spicetify = {
         enable = true;
+        # Extra pages inside Spotify.
         enabledCustomApps = with inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system}.apps; [
-            marketplace
-            lyricsPlus
-            newReleases
+            marketplace   # Browse and install themes/extensions from inside Spotify
+            lyricsPlus    # Full-page lyrics
+            newReleases   # New releases from artists you follow
         ];
+        # Small features added to Spotify.
         enabledExtensions = with inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system}.extensions; [
-            shuffle
-            hidePodcasts
-            adblock
-            fullAppDisplay
-            popupLyrics
-            beautifulLyrics
-            lastfm
-            trashbin
-            keyboardShortcut
-            coverAmbience
-            volumePercentage
+            shuffle           # Truly random shuffle
+            hidePodcasts      # Hide podcasts and audiobooks
+            adblock           # Block ads
+            fullAppDisplay    # Full-screen "now playing" view
+            popupLyrics       # Lyrics in a separate window
+            beautifulLyrics   # Animated lyrics view
+            lastfm            # Show Last.fm play counts
+            trashbin          # Hide songs/artists you never want to hear
+            keyboardShortcut  # Vim-style keyboard navigation
+            coverAmbience     # Background colour taken from the album cover
+            volumePercentage  # Show the volume as a number
         ];
     };
 

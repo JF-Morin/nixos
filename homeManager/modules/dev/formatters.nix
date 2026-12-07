@@ -1,3 +1,4 @@
+# Code formatters: tidy up code automatically (used by Neovim on save).
 { pkgs, ... }:
 
 {

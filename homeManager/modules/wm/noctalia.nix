@@ -1,18 +1,21 @@
+# Noctalia: the desktop shell (bar, launcher, notifications, lock screen).
+# Here: extra colour palettes, colour templates for other apps, and plugins.
 { config, pkgs, inputs, ... }:
 
 let
-  noctalia = inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  # The Noctalia package from nixpkgs (same one the system installs).
+  noctalia = pkgs.noctalia;
 in
 {
   # Deploy custom palettes
+  # A colour palette you can pick in Noctalia's settings.
   home.file.".config/noctalia/palettes/Nord.json" = {
     source = ./noctalia-palettes/Nord.json;
   };
 
   # Deploy Noctalia color templates
-  home.file.".config/noctalia/templates/neovim.tmpl" = {
-    source = ./noctalia-templates/neovim.tmpl;
-  };
+  # Templates turn the current Noctalia colours into theme files for other apps,
+  # so Ghostty, Zen and Herdr follow the desktop theme.
   home.file.".config/noctalia/templates/ghostty.tmpl" = {
     source = ./noctalia-templates/ghostty.tmpl;
   };
@@ -27,11 +30,8 @@ in
   };
 
   # Register templates in Noctalia's config so templates-apply knows about them
+  # input_path = the template; output_path = the theme file written for the app.
   home.file.".config/noctalia/templates.toml".text = ''
-    [theme.templates.user.neovim]
-    input_path  = "$XDG_CONFIG_HOME/noctalia/templates/neovim.tmpl"
-    output_path = "$XDG_CONFIG_HOME/nvim/lua/matugen.lua"
-
     [theme.templates.user.ghostty]
     input_path  = "$XDG_CONFIG_HOME/noctalia/templates/ghostty.tmpl"
     output_path = "$XDG_CONFIG_HOME/ghostty/themes/noctalia"
@@ -49,11 +49,21 @@ in
     output_path = "$XDG_CONFIG_HOME/herdr-app/themes/noctalia.json"
   '';
 
-  # Service: applies all templates and syncs greeter when Noctalia theme changes
+  # Extra Noctalia setting (Noctalia reads every *.toml in ~/.config/noctalia).
+  # Noctalia runs as a systemd service now: launch apps as their own systemd
+  # services too, so they keep running when Noctalia restarts or updates.
+  home.file.".config/noctalia/systemd.toml".text = ''
+    [shell]
+    launch_apps_as_systemd_services = true
+  '';
+
+  # Service: applies all templates and syncs the login screen at every login
+  # (graphical-session.target) and whenever the Noctalia theme changes (path unit below).
   systemd.user.services.noctalia-theme-sync = {
     Unit = {
-      Description = "Apply Noctalia templates and sync greeter on theme change";
-      After = [ "graphical-session.target" ];
+      Description = "Apply Noctalia templates and sync greeter on login and theme change";
+      # Run after the Noctalia service has started; retried below until it answers.
+      After = [ "graphical-session.target" "noctalia.service" ];
     };
     Service = {
       Type       = "oneshot";
@@ -72,26 +82,23 @@ in
     Install.WantedBy = [ "default.target" ];
   };
 
-  # Service: sends SIGUSR1 to running Neovim instances after matugen.lua is updated
-  systemd.user.services.noctalia-neovim-sync = {
-    Unit.Description = "Reload Neovim colors after Noctalia updates matugen.lua";
-    Service = {
-      Type      = "oneshot";
-      ExecStart = "${pkgs.procps}/bin/pkill -SIGUSR1 nvim";
-      SuccessExitStatus = [ 0 1 ];
-    };
-  };
+  ###############
+  ### PLUGINS ###
+  ###############
+  # Your own Noctalia plugins. Noctalia finds local plugins in
+  # ~/.local/share/noctalia/plugins/<name>/ (one folder per plugin, no author folder).
 
-  # Path unit: fires when Noctalia writes a new matugen.lua
-  systemd.user.paths.noctalia-neovim-sync = {
-    Unit.Description = "Watch matugen.lua for Noctalia color updates";
-    Path.PathChanged = "%h/.config/nvim/lua/matugen.lua";
-    Install.WantedBy = [ "default.target" ];
-  };
-
-  # Audio Switcher plugin
-  home.file.".local/share/noctalia/plugins/jf/audio-switcher/plugin.toml".source =
+  # Audio Switcher: panel to pick the audio output (Super+A).
+  home.file.".local/share/noctalia/plugins/audio-switcher/plugin.toml".source =
     ./noctalia-plugins/audio-switcher/plugin.toml;
-  home.file.".local/share/noctalia/plugins/jf/audio-switcher/panel.luau".source =
+  home.file.".local/share/noctalia/plugins/audio-switcher/panel.luau".source =
     ./noctalia-plugins/audio-switcher/panel.luau;
+
+  # Keybindings: the keybinds panel (Super+Shift+/) is installed by keybinds-panel.nix.
+
+  # Turn the plugins on (installed plugins stay off until enabled).
+  home.file.".config/noctalia/plugins.toml".text = ''
+    [plugins]
+    enabled = ["jf/audio-switcher", "jf/keybinds"]
+  '';
 }

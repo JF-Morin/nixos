@@ -1,3 +1,5 @@
+# Language servers: give Neovim completion, errors and go-to-definition
+# for each programming language.
 { pkgs, ... }:
 
 {

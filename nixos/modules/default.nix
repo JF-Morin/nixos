@@ -1,11 +1,12 @@
+# System modules shared by every computer (imported by configuration.nix).
 {...} :
 {
     imports = [
-        ./internationalisation.nix
-        ./security.nix
-        ./network.nix
-        ./sound.nix
-        ./bluetooth.nix
-        ./noctalia-greeter.nix
+        ./internationalisation.nix  # Language, regional formats, time zone
+        ./nas-mount.nix             # Connects the NAS shares when the network comes up
+        ./sound.nix                 # Audio (PipeWire)
+        ./bluetooth.nix             # Bluetooth
+        ./noctalia.nix              # Desktop shell (bar, launcher, notifications)
+        ./noctalia-greeter.nix      # Login screen
     ];
 }
