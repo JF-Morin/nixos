@@ -59,7 +59,18 @@
         tailscale # VPN service (the `tailscale` command; the service is in configuration.nix)
         nmap # Network mapping
         proton-vpn # Proton VPN
-        rustdesk # Remote desktop client
+        # Remote desktop client. Forced through XWayland: on native Wayland
+        # (Hyprland) keystrokes don't reach the remote PC.
+        (pkgs.symlinkJoin {
+            name = "rustdesk";
+            paths = [ rustdesk ];
+            nativeBuildInputs = [ pkgs.makeWrapper ];
+            postBuild = ''
+                wrapProgram $out/bin/rustdesk \
+                    --set GDK_BACKEND x11 \
+                    --set-default DISPLAY :0
+            '';
+        })
 
         # Tools
         flatpak # Install apps from Flathub
