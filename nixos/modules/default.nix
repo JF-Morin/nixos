@@ -8,5 +8,6 @@
         ./bluetooth.nix             # Bluetooth
         ./noctalia.nix              # Desktop shell (bar, launcher, notifications)
         ./noctalia-greeter.nix      # Login screen
+        ./deploy.nix                # Lets the desktop push the laptop's configuration (deploy-rs)
     ];
 }

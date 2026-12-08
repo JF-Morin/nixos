@@ -47,12 +47,17 @@
             url = "github:Gerg-L/spicetify-nix";
             inputs.nixpkgs.follows = "nixpkgs";
         };
+
+        # deploy-rs: builds a computer's configuration here and pushes it to
+        # that computer over SSH (used to update the laptop from the desktop).
+        # No `follows` on purpose: deploy-rs is tested with its own pinned nixpkgs.
+        deploy-rs.url = "github:serokell/deploy-rs";
     };
 
     # -------------------------------------------------------------------------
     # Outputs: what this flake produces, one NixOS system per computer.
     # -------------------------------------------------------------------------
-    outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, ... } @ inputs:
+    outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, deploy-rs, ... } @ inputs:
         let
             # --- Settings --- #
             # Plain data files describing the computers, users and NAS shares.
@@ -169,6 +174,23 @@
                         };
                     }
             ) allSystems;
+
+            # --- Remote deployment (deploy-rs) --- #
+            # Build the laptop's system on the desktop and push it over Tailscale:
+            #   deploy .#laptop
+            # If the laptop can't be reached after switching, deploy-rs rolls it
+            # back automatically ("magic rollback").
+            deploy.nodes.laptop = {
+                hostname = "jf-laptop";   # Tailscale name of the laptop
+                profiles.system = {
+                    sshUser = "root";      # Logs in as root with the desktop's SSH key
+                    user = "root";
+                    path = deploy-rs.lib.x86_64-linux.activate.nixos self.nixosConfigurations.laptop;
+                };
+            };
+
+            # `nix flake check` also checks the deploy settings above.
+            checks = builtins.mapAttrs (system: deployLib: deployLib.deployChecks self.deploy) deploy-rs.lib;
 
         };
 }
