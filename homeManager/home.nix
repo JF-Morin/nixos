@@ -108,7 +108,7 @@
         # Packages for "laptop"
         ++ pkgs.lib.optionals (sysConfig.system.name == "laptop")[
             brightnessctl # Screen brightness keys
-            # bambu-studio # 3D printer slicer (not prebuilt; too slow to compile on the laptop)
+            bambu-studio # 3D printer slicer (not prebuilt: compiled on the desktop and pushed with deploy-rs)
         ];
 
     # Automatic garbage collection of home-manager generations: keep last 30 days, run weekly
