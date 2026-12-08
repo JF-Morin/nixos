@@ -9,6 +9,7 @@
         timezone = "Europe/Paris";   # Not used yet (the time zone is detected automatically)
         locale = "en_CA.UTF-8";      # Language of the system
         bootMode = "uefi";           # Not used yet (systemd-boot, UEFI, is always used)
+        stateVersion = "25.05";      # NixOS release this computer was first installed with; never change it
         users = [                    # Usernames from config/users.nix to create on this computer
             "jf"
         ];
@@ -20,6 +21,7 @@
         timezone = "Europe/Paris";
         locale = "en_CA.UTF-8";
         bootMode = "uefi";
+        stateVersion = "25.05";
         users = [
             "jf"
         ];
