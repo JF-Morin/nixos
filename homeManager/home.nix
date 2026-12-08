@@ -126,6 +126,9 @@
     # Theme and font for GTK apps (GIMP, pavucontrol, ...).
     gtk = {
         enable = true;
+        # No theme for GTK4 apps: they keep their built-in libadwaita look,
+        # which adw-gtk3 (below) already copies for GTK3 apps.
+        gtk4.theme = null;
         theme = {
             name    = "adw-gtk3";
             package = pkgs.adw-gtk3;
