@@ -12,7 +12,8 @@
     home.homeDirectory = "/home/" + user.username;
     # Home-manager release this setup was first created with. Like
     # system.stateVersion, leave it unchanged even after upgrading.
-    home.stateVersion = "26.11"; # Please read the comment before changing.
+    # Set per computer in config/systems.nix.
+    home.stateVersion = sysConfig.system.stateVersion; # Please read the comment before changing.
 
 
     #################################################
@@ -59,7 +60,6 @@
         tailscale # VPN service (the `tailscale` command; the service is in configuration.nix)
         nmap # Network mapping
         proton-vpn # Proton VPN
-        rustdesk # Remote desktop client
 
         # Tools
         flatpak # Install apps from Flathub
@@ -89,11 +89,12 @@
             freecad-wayland # 3D CAD modelling
             # 3D printer slicer; renders through Mesa Zink to avoid a blank 3D view on NVIDIA
             (pkgs-unstable.bambu-studio.override { withNvidiaGLWorkaround = true; })
+            rustdesk # Remote desktop client (not prebuilt; takes long to compile on the laptop)
         ]
         # Packages for "laptop"
         ++ pkgs.lib.optionals (sysConfig.system.name == "laptop")[
             brightnessctl # Screen brightness keys
-            bambu-studio # 3D printer slicer
+            # bambu-studio # 3D printer slicer (not prebuilt; too slow to compile on the laptop)
         ];
 
     # Automatic garbage collection of home-manager generations: keep last 30 days, run weekly
