@@ -102,7 +102,6 @@
             freecad-wayland # 3D CAD modelling
             # 3D printer slicer; renders through Mesa Zink to avoid a blank 3D view on NVIDIA
             (pkgs-unstable.bambu-studio.override { withNvidiaGLWorkaround = true; })
-            rustdesk # Remote desktop client (not prebuilt; takes long to compile on the laptop)
         ]
         # Packages for "laptop"
         ++ pkgs.lib.optionals (sysConfig.system.name == "laptop")[
