@@ -22,7 +22,7 @@
           "foreground": "p:username",
           "powerline_symbol": "\ue0b4",
           "style": "diamond",
-          "template": "{{ .UserName }} ",
+          "template": "{{ $h := .HostName | trimPrefix \"JF-\" | lower }}{{ if eq $h \"laptop\" }}{{ else if eq $h \"desktop\" }}{{ end }} {{ $h | title }} {{ .UserName }} ",
           "type": "session"
         },
         {

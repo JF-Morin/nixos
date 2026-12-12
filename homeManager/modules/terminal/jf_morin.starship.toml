@@ -1,0 +1,103 @@
+# Starship prompt theme.
+# Line 1: Host - User - Location on coloured backgrounds, git info pushed to the right.
+# Line 2: the ❯ prompt (red after a failed command).
+
+"$schema" = "https://starship.rs/config-schema.json"
+
+add_newline = true
+
+format = """
+[](fg:host)\
+$hostname\
+[](fg:host bg:user)\
+$username\
+[](fg:user bg:path)\
+$directory\
+[](fg:path)\
+$fill\
+$git_branch\
+$git_commit\
+$git_state\
+$git_status\
+$line_break \
+$character"""
+
+palette = "jf_morin"
+
+[palettes.jf_morin]
+host = "#5277C3"
+user = "#7EBAE4"
+path = "#444444"
+white = "#FFFFFF"
+dark = "#100e23"
+error = "#ef5350"
+git_branch = "#95ffa4"
+git_changes = "#ff9248"
+git_sync = "#89d1dc"
+git_state = "#f26d50"
+prompt = "#e0f8ff"
+
+# Host: always shown (SSH too), renamed to the kind of PC with an icon.
+# A small SSH icon is added in front when you're connected remotely.
+[hostname]
+ssh_only = false
+ssh_symbol = " "
+format = "[ $ssh_symbol$hostname ]($style)"
+style = "fg:white bg:host bold"
+trim_at = "."
+
+[hostname.aliases]
+"JF-desktop" = " Desktop"
+"JF-laptop" = " Laptop"
+
+[username]
+show_always = true
+format = "[ $user ]($style)"
+style_user = "fg:dark bg:user"
+style_root = "fg:white bg:error bold"
+
+[directory]
+format = "[ $path ]($style)[$read_only]($read_only_style)"
+style = "fg:white bg:path"
+read_only = " "
+read_only_style = "fg:error bg:path"
+truncation_length = 3
+truncation_symbol = "…/"
+
+# Space between the left side and the git info on the right.
+[fill]
+symbol = " "
+
+# Right side: coloured text with icons, no backgrounds.
+[git_branch]
+symbol = " "
+format = "[$symbol$branch(:$remote_branch)]($style) "
+style = "fg:git_branch"
+
+[git_commit]
+tag_disabled = false
+tag_symbol = " ▶ "
+format = "[▷ $hash$tag]($style) "
+style = "fg:git_branch"
+
+[git_state]
+format = "[$state( $progress_current/$progress_total)]($style) "
+style = "fg:git_state bold"
+
+[git_status]
+format = "([$ahead_behind](fg:git_sync)[$all_status]($style) )"
+style = "fg:git_changes"
+ahead = "↑${count} "
+behind = "↓${count} "
+diverged = "↑${ahead_count}↓${behind_count} "
+conflicted = "${count} "
+untracked = "?${count} "
+modified = "~${count} "
+staged = "+${count} "
+renamed = "»${count} "
+deleted = "-${count} "
+stashed = " ${count} "
+
+[character]
+success_symbol = "[❯](fg:prompt)"
+error_symbol = "[❯](fg:error)"
