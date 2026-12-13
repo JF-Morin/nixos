@@ -1,9 +1,8 @@
 return {
     -- fork with key by key lessons + the unified window (Typing · Lessons · Stats).
-    -- Pinned in lazy-lock.json. Once the two PRs (feature/KeyByKeyLessons → main,
-    -- feature/UnifiedWindow → main) are merged, switch to main (or back to "nvzone/typr").
+    -- Pinned in lazy-lock.json.
     "JF-Morin/typr",
-    branch = "feature/UnifiedWindow",
+    branch = "main",
     dependencies = "nvzone/volt",
     cmd = { "Typr", "TyprStats", "TyprLessons" },
     keys = {
