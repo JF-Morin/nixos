@@ -35,7 +35,7 @@
         inkscape-with-extensions  # Vector drawing (SVG)
         brave                     # Web browser (Chromium-based)
         discord                   # Chat
-        steam                     # Games (also enabled system-wide in modules/nixos/common.nix)
+        steam                     # Games (also enabled system-wide in modules/nixos/gaming.nix)
         libreoffice               # Office suite (documents, spreadsheets, slides)
         kicad                     # Electronics circuit and PCB design
         #firefox
@@ -54,7 +54,7 @@
         ripgrep-all # Ripgrep, with PDF, doc, zip etc
 
         # Networking
-        tailscale # VPN service (the `tailscale` command; the service is in modules/nixos/common.nix)
+        tailscale # VPN service (the `tailscale` command; the service is in modules/nixos/services/remote-access.nix)
         nmap # Network mapping
         proton-vpn # Proton VPN
         # Remote desktop client. Forced through XWayland: on native Wayland
@@ -168,7 +168,7 @@
             "image/svg+xml" = "zen.desktop";
             "image/avif" = "zen.desktop";
 
-            # Folders: open in Luciole (Noctalia's file manager, installed in modules/nixos/common.nix)
+            # Folders: open in Luciole (Noctalia's file manager, installed in modules/nixos/desktop/apps.nix)
             "inode/directory" = "dev.noctalia.luciole.desktop";
         };
     };

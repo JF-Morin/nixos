@@ -3,7 +3,7 @@
 
 {
     home.packages = with pkgs; [
-        docker                 # Docker command line (the service is in modules/nixos/common.nix)
+        docker                 # Docker command line (the service is in modules/nixos/services/docker.nix)
         python314              # Python 3.14
         python314Packages.pip  # Python package installer
         rustc                  # Rust compiler

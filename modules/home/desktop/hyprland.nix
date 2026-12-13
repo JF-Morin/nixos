@@ -17,7 +17,7 @@
         # Don't let home-manager set up portals: it would point the portal service
         # at a folder holding only Hyprland's portal, hiding Umbriel's (screen
         # sharing), GTK's and Luciole's (file picker) in every session.
-        # The system config (xdg.portal in modules/nixos/common.nix) handles all of them.
+        # The system config (xdg.portal in modules/nixos/desktop/portals.nix) handles all of them.
         portalPackage = null;
     };
 

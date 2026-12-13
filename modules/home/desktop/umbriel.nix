@@ -338,7 +338,7 @@ let
     };
 in
 {
-    # Umbriel itself is installed system-wide (programs.umbriel in modules/nixos/common.nix).
+    # Umbriel itself is installed system-wide (programs.umbriel in modules/nixos/desktop/sessions.nix).
     xdg.configFile."umbriel/config.toml".source = tomlFormat.generate "umbriel-config.toml" settings;
 
     # The "Desktop" tab of the keybinds panel (Super+Shift+/, keybinds-panel.nix).
