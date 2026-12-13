@@ -65,96 +65,8 @@
             allUsers = import ./config/users.nix;
             allShares = import ./config/shares.nix;
 
-            # Define lib module
-            #lib = nixpkgs.lib;
-
-            # Helper functions
-            # mkNixOSConfiguration builds one complete computer configuration.
-            # Everything that is the same on all computers is listed here once.
-            mkNixOSConfiguration =
-                {
-                inputs,
-                sysConfig,         # This computer's settings + its users + shares
-                nixpkgs,
-                nixpkgs-unstable,
-                home-manager,
-                modules ? [ ],     # Optional extra modules for one computer
-                }:
-                nixpkgs.lib.nixosSystem {
-                    # System type
-                    # CPU architecture, e.g. "x86_64-linux".
-                    system = sysConfig.system.arch;
-
-                    # Special args for the config file
-                    # Makes `sysConfig` and `inputs` available as arguments in
-                    # every NixOS module (e.g. `{ sysConfig, ... }:`).
-                    specialArgs = {
-                        inherit sysConfig inputs;
-                    }; 
-
-                    # Modules to include
-                    modules = [
-                        # Unfree pkgs
-                        # Allow non-open-source packages (NVIDIA driver, Steam, Discord, ...).
-                        {
-                            nixpkgs.config.allowUnfree = true;
-                            nixpkgs.config.allowUnfreePredicate = (_:true);
-                        }
-
-                        # Configuration (common config file)
-                        ./nixos/hosts/configuration.nix
-
-                        # Luciole file manager (provides programs.luciole)
-                        inputs.luciole.nixosModules.default
-
-                        # Home-Manager
-                        # Run home-manager as part of the system rebuild, so one
-                        # `nixos-rebuild switch` updates both the system and the users.
-                        home-manager.nixosModules.home-manager
-                        {
-                            # Use the system's nixpkgs (and its unfree setting).
-                            home-manager.useGlobalPkgs = true;
-                            # Install user packages into /etc/profiles/per-user/<name>.
-                            home-manager.useUserPackages = true;
-
-                            # Creating nome-manager users dynamically
-                            # One home-manager configuration per user of this computer.
-                            home-manager.users = builtins.listToAttrs (map (user:
-                                let
-                                    # Set the userHomePath and if not found, take the default one
-                                    # A user can have their own file homeManager/<name>.home.nix;
-                                    # otherwise homeManager/home.nix is used.
-                                    userHomePath = ./homeManager/${user.username}.home.nix;
-                                    homeFilePath = if builtins.pathExists userHomePath
-                                        then userHomePath
-                                    else ./homeManager/home.nix;
-                                in 
-                                    {
-                                    name = user.username;
-                                    value = {config, pkgs, lib, ...}:{
-                                        imports = [
-                                            homeFilePath
-                                            # Adds the `programs.spicetify` options.
-                                            inputs.spicetify-nix.homeManagerModules.default
-                                        ];
-                                        # Extra arguments available in every home-manager module:
-                                        # `user`, `sysConfig`, `inputs` and `pkgs-unstable`.
-                                        _module.args = {
-                                            inherit user sysConfig inputs;
-                                            # Packages from nixos-unstable, for apps that
-                                            # need a newer version than the stable release.
-                                            pkgs-unstable = import nixpkgs-unstable {
-                                                system = sysConfig.system.arch;
-                                                config.allowUnfree = true;
-                                            };
-                                        };
-                                    };
-                                }
-                            ) sysConfig.users);
-                        }
-
-                    ] ++ modules;
-                };
+            # Builds one computer's configuration (see lib/mkHost.nix).
+            mkHost = import ./lib/mkHost.nix;
 
         in {
             # --- Configurations --- #
@@ -165,8 +77,8 @@
                     # Turn the usernames listed for this computer into full user records.
                     systemUsers = map (username: allUsers.${username}) system.users;
                 in 
-                    mkNixOSConfiguration {
-                        inherit nixpkgs nixpkgs-unstable home-manager inputs;
+                    mkHost {
+                        inherit inputs;
                         sysConfig = {
                             inherit system;
                             users = systemUsers;

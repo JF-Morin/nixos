@@ -1,5 +1,5 @@
 # NAS (SMB) shares to connect for every user.
-# Each one appears as ~/nasty/<name> (see nixos/hosts/configuration.nix).
+# Each one appears as ~/nasty/<name> (see modules/nixos/common.nix).
 #   name    = the share's name on the server, also used as the local folder name
 #   address = the server's IP address
 [

@@ -199,7 +199,7 @@ let
         ###############
         general = {
             # Nothing to autostart: Noctalia runs as a systemd service
-            # (nixos/modules/noctalia.nix), and the colour templates/login screen are
+            # (modules/nixos/desktop/noctalia.nix), and the colour templates/login screen are
             # synced by the noctalia-theme-sync service (noctalia.nix).
             # Don't pop up Umbriel's own cheat sheet at every login (you use yours).
             show_cheatsheet = false;
@@ -338,7 +338,7 @@ let
     };
 in
 {
-    # Umbriel itself is installed system-wide (programs.umbriel in configuration.nix).
+    # Umbriel itself is installed system-wide (programs.umbriel in modules/nixos/common.nix).
     xdg.configFile."umbriel/config.toml".source = tomlFormat.generate "umbriel-config.toml" settings;
 
     # The "Desktop" tab of the keybinds panel (Super+Shift+/, keybinds-panel.nix).

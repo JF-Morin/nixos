@@ -1,7 +1,7 @@
 # Herdr setup
 
 What Herdr (`~/.config/herdr-app`) is set up with on this machine. Installed by
-`homeManager/modules/apps/herdr-app.nix`, in three ways:
+`modules/home/apps/herdr-app.nix`, in three ways:
 
 | Here | In Herdr | How |
 |---|---|---|

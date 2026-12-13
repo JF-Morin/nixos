@@ -1,6 +1,6 @@
 # Noctalia: the desktop shell (bar, launcher, notifications, lock screen).
 # Uses the module that ships with nixpkgs. Themes, templates and plugins are
-# set per user in homeManager/modules/wm/noctalia.nix.
+# set per user in modules/home/desktop/noctalia.nix.
 { ... }:
 
 {

@@ -1,6 +1,6 @@
 # =============================================================================
-# home.nix: the user's own setup (apps, themes, dotfiles), managed by home-manager.
-# Applied to every user unless they have their own homeManager/<name>.home.nix.
+# home.nix: jf's own setup (apps, themes, dotfiles), managed by home-manager.
+# Each user has a users/<name>/home.nix; shared modules are in modules/home.
 # =============================================================================
 { config, pkgs, pkgs-unstable, inputs, user, sysConfig, ... }:
 
@@ -20,10 +20,7 @@
     # Import modules
     #################################################
     imports = [
-        ./modules/dev       # Programming tools, git, editors
-        ./modules/terminal  # Shell, prompt, terminal app
-        ./modules/wm        # Hyprland and the Noctalia desktop shell
-        ./modules/apps      # Apps with custom settings (Zen browser, Herdr)
+        ../../modules/home  # Dev tools, terminal, desktop (Umbriel/Hyprland/Noctalia), apps
     ];
 
     #################################################
@@ -38,7 +35,7 @@
         inkscape-with-extensions  # Vector drawing (SVG)
         brave                     # Web browser (Chromium-based)
         discord                   # Chat
-        steam                     # Games (also enabled system-wide in configuration.nix)
+        steam                     # Games (also enabled system-wide in modules/nixos/common.nix)
         libreoffice               # Office suite (documents, spreadsheets, slides)
         kicad                     # Electronics circuit and PCB design
         #firefox
@@ -57,7 +54,7 @@
         ripgrep-all # Ripgrep, with PDF, doc, zip etc
 
         # Networking
-        tailscale # VPN service (the `tailscale` command; the service is in configuration.nix)
+        tailscale # VPN service (the `tailscale` command; the service is in modules/nixos/common.nix)
         nmap # Network mapping
         proton-vpn # Proton VPN
         # Remote desktop client. Forced through XWayland: on native Wayland
@@ -94,7 +91,7 @@
         libnotify # for notifications (notify-send)
         pavucontrol # Detailed volume and audio device settings
 
-        # (Noctalia itself is installed system-wide by programs.noctalia in nixos/modules/noctalia.nix)
+        # (Noctalia itself is installed system-wide by programs.noctalia in modules/nixos/desktop/noctalia.nix)
 
     ]
         # Packages for "desktop"
@@ -171,7 +168,7 @@
             "image/svg+xml" = "zen.desktop";
             "image/avif" = "zen.desktop";
 
-            # Folders: open in Luciole (Noctalia's file manager, installed in configuration.nix)
+            # Folders: open in Luciole (Noctalia's file manager, installed in modules/nixos/common.nix)
             "inode/directory" = "dev.noctalia.luciole.desktop";
         };
     };
