@@ -30,6 +30,17 @@ inputs.nixpkgs.lib.nixosSystem {
             nixpkgs.config.allowUnfreePredicate = (_:true);
         }
 
+        # Overlays: extra packages added to `pkgs` for every NixOS and home-manager module.
+        {
+            nixpkgs.overlays = [
+                # Packages made in this repo (pkgs/): pkgs.herdr-app, pkgs.herdr-notify, ...
+                inputs.self.overlays.default
+                # pkgs.unstable.<name>: packages from nixos-unstable, for apps that
+                # need a newer version than the stable release.
+                inputs.self.overlays.unstable
+            ];
+        }
+
         # Settings shared by every computer
         ../modules/nixos
 
@@ -60,15 +71,9 @@ inputs.nixpkgs.lib.nixosSystem {
                         inputs.spicetify-nix.homeManagerModules.default
                     ];
                     # Extra arguments available in every home-manager module:
-                    # `user`, `sysConfig`, `inputs` and `pkgs-unstable`.
+                    # `user`, `sysConfig` and `inputs`.
                     _module.args = {
                         inherit user sysConfig inputs;
-                        # Packages from nixos-unstable, for apps that
-                        # need a newer version than the stable release.
-                        pkgs-unstable = import inputs.nixpkgs-unstable {
-                            system = sysConfig.system.arch;
-                            config.allowUnfree = true;
-                        };
                     };
                 };
             }) sysConfig.users);

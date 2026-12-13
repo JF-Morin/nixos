@@ -18,7 +18,7 @@
         # Nixpkgs: the package collection and NixOS modules.
         # "nixos-26.11" is the stable 26.11 channel (tested, with prebuilt packages);
         # "unstable" has newer versions and is only used for a few packages
-        # (see pkgs-unstable below).
+        # (as pkgs.unstable.<name>, see overlays.unstable below).
         nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
         nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
@@ -86,6 +86,30 @@
                         };
                     }
             ) allSystems;
+
+            # --- Overlays --- #
+            # Applied to every computer in lib/mkHost.nix.
+            overlays = {
+                # Packages made in this repo (pkgs/default.nix).
+                default = import ./pkgs;
+                # pkgs.unstable: the nixos-unstable package set, with the same
+                # system and unfree setting as the stable one.
+                unstable = final: prev: {
+                    unstable = import nixpkgs-unstable {
+                        system = final.stdenv.hostPlatform.system;
+                        config.allowUnfree = true;
+                    };
+                };
+            };
+
+            # --- Packages --- #
+            # The repo's own packages, buildable alone, e.g. `nix build .#herdr-app`.
+            packages.x86_64-linux =
+                let pkgs = import nixpkgs {
+                    system = "x86_64-linux";
+                    overlays = [ self.overlays.default ];
+                };
+                in { inherit (pkgs) herdr-app herdr-core herdr-notify; };
 
             # --- Remote deployment (deploy-rs) --- #
             # Build the laptop's system on the desktop and push it over Tailscale:

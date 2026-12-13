@@ -2,7 +2,7 @@
 # home.nix: jf's own setup (apps, themes, dotfiles), managed by home-manager.
 # Each user has a users/<name>/home.nix; shared modules are in modules/home.
 # =============================================================================
-{ config, pkgs, pkgs-unstable, inputs, user, sysConfig, ... }:
+{ config, pkgs, inputs, user, sysConfig, ... }:
 
 {
     #################################################
@@ -85,7 +85,7 @@
         webp-pixbuf-loader # Lets GTK apps show .webp images (e.g. wallpapers)
 
         # AI tool's
-        pkgs-unstable.claude-code # Claude Code (newest version from unstable)
+        pkgs.unstable.claude-code # Claude Code (newest version from unstable)
 
         # Hyprland
         libnotify # for notifications (notify-send)
@@ -98,7 +98,7 @@
         ++ pkgs.lib.optionals (sysConfig.system.name == "desktop")[
             freecad-wayland # 3D CAD modelling
             # 3D printer slicer; renders through Mesa Zink to avoid a blank 3D view on NVIDIA
-            (pkgs-unstable.bambu-studio.override { withNvidiaGLWorkaround = true; })
+            (pkgs.unstable.bambu-studio.override { withNvidiaGLWorkaround = true; })
             # `deploy .#laptop`: build the laptop's configuration here and push it to the laptop
             inputs.deploy-rs.packages.${pkgs.stdenv.hostPlatform.system}.default
         ]
