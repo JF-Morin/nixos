@@ -6,6 +6,7 @@
         ./nas-mount.nix             # Connects the NAS shares when the network comes up
         ./sound.nix                 # Audio (PipeWire)
         ./bluetooth.nix             # Bluetooth
+        ./keyboard.nix              # Caps Lock = Escape (Shift + Caps Lock = Caps Lock)
         ./noctalia.nix              # Desktop shell (bar, launcher, notifications)
         ./noctalia-greeter.nix      # Login screen
     ];
