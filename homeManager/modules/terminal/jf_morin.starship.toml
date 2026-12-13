@@ -1,5 +1,5 @@
 # Starship prompt theme.
-# Line 1: Host - User - Location on coloured backgrounds, git info pushed to the right.
+# Line 1: NixOS logo + PC icon - User - Location on coloured backgrounds, git info pushed to the right.
 # Line 2: the ❯ prompt (red after a failed command).
 
 "$schema" = "https://starship.rs/config-schema.json"
@@ -9,9 +9,9 @@ add_newline = true
 format = """
 [](fg:host)\
 $hostname\
-[](fg:host bg:user)\
+[](fg:host bg:user)\
 $username\
-[](fg:user bg:path)\
+[](fg:user bg:path)\
 $directory\
 [](fg:path)\
 $fill\
@@ -37,18 +37,18 @@ git_sync = "#89d1dc"
 git_state = "#f26d50"
 prompt = "#e0f8ff"
 
-# Host: always shown (SSH too), renamed to the kind of PC with an icon.
+# Host: always shown (SSH too): NixOS logo + an icon for the kind of PC, no name.
 # A small SSH icon is added in front when you're connected remotely.
 [hostname]
 ssh_only = false
 ssh_symbol = " "
-format = "[ $ssh_symbol$hostname ]($style)"
+format = "[  $ssh_symbol$hostname ]($style)"
 style = "fg:white bg:host bold"
 trim_at = "."
 
 [hostname.aliases]
-"JF-desktop" = " Desktop"
-"JF-laptop" = " Laptop"
+"JF-desktop" = ""
+"JF-laptop" = ""
 
 [username]
 show_always = true
