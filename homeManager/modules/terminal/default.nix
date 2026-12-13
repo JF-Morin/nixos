@@ -5,8 +5,7 @@
     imports = [
         ./zsh.nix         # Shell
         ./eza.nix         # Modern `ls`
-        ./oh-my-posh.nix  # Prompt theme
-        ./starship.nix    # Prompt theme (alternative, to compare)
+        ./starship.nix    # Prompt theme
         ./ghostty.nix     # Terminal app
     ];
 }
