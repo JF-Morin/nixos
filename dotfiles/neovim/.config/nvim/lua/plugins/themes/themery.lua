@@ -11,22 +11,18 @@ return {
     -- Fallback used until a theme has been picked in Themery
     pcall(vim.cmd.colorscheme, "tokyonight-night")
 
+    -- Every installed colorscheme (all variants), except the ones that ship
+    -- with Neovim. Built at startup, so restart after adding a theme plugin.
+    local builtin = {}
+    for _, f in ipairs(vim.fn.globpath(vim.env.VIMRUNTIME, "colors/*", false, true)) do
+      builtin[vim.fn.fnamemodify(f, ":t:r")] = true
+    end
+    local themes = vim.tbl_filter(function(name)
+      return not builtin[name]
+    end, vim.fn.getcompletion("", "color"))
+
     require("themery").setup({
-      themes = {
-        "tokyonight-night",
-        "tokyonight-storm",
-        "tokyonight-moon",
-        "catppuccin-mocha",
-        "catppuccin-macchiato",
-        "catppuccin-frappe",
-        "kanagawa-wave",
-        "kanagawa-dragon",
-        "rose-pine-main",
-        "rose-pine-moon",
-        "gruvbox",
-        "onedark",
-        "nord",
-      },
+      themes = themes,
       livePreview = true,
     })
   end,
