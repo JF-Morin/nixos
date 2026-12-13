@@ -4,29 +4,29 @@
 { config, pkgs, lib, inputs, ... }:
 
 let
-  appVersion = "0.1.13";   # The window/app
-  coreVersion = "0.1.18";  # The background engine that runs the terminals and agents
+  appVersion = "0.1.21";   # The window/app
+  coreVersion = "0.1.23";  # The background engine that runs the terminals and agents
 
   # Download link and checksum per CPU type.
   appSources = {
     "x86_64-linux" = {
       url = "https://releases.herdr.dev/app/${appVersion}/herdr-app-linux-x86_64.tar.gz";
-      hash = "sha256-d7C+cqRsoUuzZzZaBBZGQfkUs6aXErrDkdOcVqlZvvQ=";
+      hash = "sha256-vNUFWyMJJozdnn+ktt36Pjq8XG/7Ez3L5hzqRKSlHTU=";
     };
     "aarch64-linux" = {
       url = "https://releases.herdr.dev/app/${appVersion}/herdr-app-linux-aarch64.tar.gz";
-      hash = "sha256-LluwXEfP+60BitNCF+pMgWR21+uEJpL3QHmMkCDwKB4=";
+      hash = "sha256-z19gdynL0qZxQs7q37CAbO8HxzZ+TofcOADlPvuLv6I=";
     };
   };
 
   coreSources = {
     "x86_64-linux" = {
       url = "https://releases.herdr.dev/core/${coreVersion}/herdr-core-linux-x86_64.tar.gz";
-      hash = "sha256-Wy+Xy0sqnXprLMWUJiggPtn7t8wMK0sJrYpvVkjiRrc=";
+      hash = "sha256-wneaGD2NrlGD4Io0krf8sk6V1domOGQoNlqISpwCBm0=";
     };
     "aarch64-linux" = {
       url = "https://releases.herdr.dev/core/${coreVersion}/herdr-core-linux-aarch64.tar.gz";
-      hash = "sha256-zzM5PPlQu3Y3NNw+FmEKudr4SSORpO8N5WAmzX91KFM=";
+      hash = "sha256-fqLUo+0dW4uTMx9yZmqr9uIZ3HPBeRqEq0/0pu+TSD0=";
     };
   };
 
@@ -119,6 +119,9 @@ in {
   home.packages = [
     herdr-app
     herdr-core
+    # Used by the File Editor mod's previews: PDFs (pdfinfo, pdftoppm) and HTML snapshots.
+    pkgs.poppler-utils
+    pkgs.chromium
   ];
 
   # Background service that runs herdr-notify after login and restarts it if it stops.
