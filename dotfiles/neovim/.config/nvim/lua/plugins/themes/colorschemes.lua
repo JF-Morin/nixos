@@ -1,6 +1,6 @@
 -- Colorscheme plugins. They load at startup (lazy = false) so Themery can
--- switch between them instantly. Add a plugin here, then its colorscheme
--- name to the list in themery.lua.
+-- switch between them instantly. Add a plugin here and
+-- Themery lists it automatically (restart Neovim).
 return {
   { "folke/tokyonight.nvim",    lazy = false, priority = 1000 },
   { "catppuccin/nvim",          name = "catppuccin", lazy = false, priority = 1000 },
