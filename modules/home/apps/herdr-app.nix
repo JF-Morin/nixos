@@ -9,7 +9,7 @@ let
 
   # Herdr's own setup files in this repo (dotfiles/herdr-app). An absolute path,
   # as for Neovim: the themes link to it, so edits there apply without a rebuild.
-  herdrDotfiles = "${config.home.homeDirectory}/Projects/nixos/dotfiles/herdr-app";
+  herdrDotfiles = "${config.my.flakePath}/dotfiles/herdr-app";
 
   # Herdr Power Tools: extra panels (mods) for Herdr. To update, change rev and
   # the hash (Nix shows the right hash on failure).
@@ -39,7 +39,7 @@ let
       install -D -m 644 "$from/$f" "$to/$f"
       echo "saved $f"
     done
-    echo "Now review and commit: git -C ${config.home.homeDirectory}/Projects/nixos diff dotfiles/herdr-app"
+    echo "Now review and commit: git -C ${config.my.flakePath} diff dotfiles/herdr-app"
   '';
 
 in {

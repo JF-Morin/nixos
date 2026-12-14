@@ -1,4 +1,4 @@
-# Neovim editor. Its Lua configuration lives in dotfiles/neovim (linked below).
+# Neovim editor. Its Lua configuration lives in dotfiles/nvim (linked below).
 { config, pkgs, lib, ... }:
 
 let
@@ -44,11 +44,11 @@ in
     vim = "nvim";
   };
 
-  # Symlink ~/.config/nvim directly to the dotfiles directory so lua files
-  # remain editable without rebuilding. Runs after HM writes its own files
-  # so there is no conflict with programs.neovim-generated init.lua.
-  home.activation.linkNeovimConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    ln -sfn "${config.home.homeDirectory}/Projects/nixos/dotfiles/neovim/.config/nvim" \
-        "${config.xdg.configHome}/nvim"
-  '';
+  # ~/.config/nvim links to dotfiles/nvim in the repo (not a copy in the Nix
+  # store), so the Lua files stay editable without a rebuild and lazy.nvim can
+  # update lazy-lock.json there.
+  xdg.configFile."nvim" = {
+    source = config.lib.file.mkOutOfStoreSymlink "${config.my.flakePath}/dotfiles/nvim";
+    force = true;  # replace the link made by hand before this was managed
+  };
 }

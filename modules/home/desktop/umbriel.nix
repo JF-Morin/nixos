@@ -36,7 +36,7 @@ let
             { keys = [ "Mod+Y" ];      action = "spawn ghostty -e yazi";                           desc = "Yazi (terminal file manager)"; icon = "files"; once = true; }
             { keys = [ "Mod+R" ];      action = "spawn herdr-app";                                 desc = "Herdr";           icon = "chart-bar";   once = true; }
             { keys = [ "Mod+C" ];      action = "spawn noctalia msg panel-toggle control-center"; desc = "Control center";  icon = "settings";    once = true; }
-            { keys = [ "Mod+A" ];      action = "spawn $HOME/Projects/nixos/scripts/switch_audio_sink.sh && noctalia msg panel-toggle jf/audio-switcher:panel";
+            { keys = [ "Mod+A" ];      action = "spawn switch-audio-sink && noctalia msg panel-toggle jf/audio-switcher:panel";
                                        desc = "Audio output";    icon = "volume";      once = true; }
             { keys = [ "Mod+Escape" ]; action = "spawn noctalia msg panel-toggle session";        desc = "Session menu";    icon = "power";       once = true; }
             { keys = [ "Ctrl+Alt+L" ]; action = "spawn noctalia msg session lock";                desc = "Lock screen";     icon = "lock";        once = true; }

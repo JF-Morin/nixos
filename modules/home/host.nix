@@ -1,13 +1,22 @@
 # Facts about the computer that home-manager modules need. Each computer sets
 # them in hosts/<name>/home.nix; modules read config.my.<name> instead of
 # checking which computer they are on.
-{ lib, ... }:
+{ config, lib, ... }:
 
 let
     inherit (lib) mkOption types;
 in
 {
     options.my = {
+        # Where this repo is cloned. Files that must stay editable without a
+        # rebuild (dotfiles/) are linked here rather than copied to the Nix store.
+        flakePath = mkOption {
+            type = types.str;
+            default = "${config.home.homeDirectory}/Projects/nixos";
+            defaultText = lib.literalExpression ''"''${config.home.homeDirectory}/Projects/nixos"'';
+            description = "Absolute path of this repo on disk.";
+        };
+
         # Screens, used by Umbriel (umbriel.nix) and Hyprland (hyprland.nix).
         # Names and modes: `umbriel outputs` or `hyprctl monitors`.
         monitors = mkOption {

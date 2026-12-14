@@ -109,7 +109,7 @@
                     system = "x86_64-linux";
                     overlays = [ self.overlays.default ];
                 };
-                in { inherit (pkgs) herdr-app herdr-core herdr-notify; };
+                in { inherit (pkgs) herdr-app herdr-core herdr-notify switch-audio-sink; };
 
             # --- Remote deployment (deploy-rs) --- #
             # Build the laptop's system on the desktop and push it over Tailscale:

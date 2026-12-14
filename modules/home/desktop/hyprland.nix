@@ -51,7 +51,7 @@ in
             $control_center = noctalia msg panel-toggle control-center
             $browser = zen
             $lock = noctalia msg session lock
-            $script_switch_audio_sink = $HOME/Projects/nixos/scripts/switch_audio_sink.sh
+            $script_switch_audio_sink = switch-audio-sink
             $cheatsheet = noctalia msg panel-toggle jf/keybinds:panel
 
 
