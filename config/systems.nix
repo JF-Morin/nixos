@@ -11,6 +11,9 @@
         users = [                    # Usernames from config/users.nix to create on this computer
             "jf"
         ];
+        # Updated with deploy-rs (`deploy .#<name>`): its name on Tailscale.
+        # Also makes it accept the deploy keys (services/deploy.nix).
+        deployHost = "jf-desktop";
     };
 
     laptop = {
@@ -21,8 +24,6 @@
         users = [
             "jf"
         ];
-        # Updated from the desktop with deploy-rs (`deploy .#laptop`): its name on
-        # Tailscale. Also makes it accept the desktop's SSH key (services/deploy.nix).
         deployHost = "jf-laptop";
     };
 }

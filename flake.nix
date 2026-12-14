@@ -49,7 +49,7 @@
         };
 
         # deploy-rs: builds a computer's configuration here and pushes it to
-        # that computer over SSH (used to update the laptop from the desktop).
+        # that computer over SSH (the desktop and laptop update each other).
         # No `follows` on purpose: deploy-rs is tested with its own pinned nixpkgs.
         deploy-rs.url = "github:serokell/deploy-rs";
     };
@@ -113,8 +113,8 @@
 
             # --- Remote deployment (deploy-rs) --- #
             # One deploy target per computer with a `deployHost` in config/systems.nix.
-            # Build its system on the desktop and push it over Tailscale:
-            #   deploy .#laptop
+            # Build its system on this computer and push it over Tailscale:
+            #   deploy .#laptop   (or .#desktop)
             # If the computer can't be reached after switching, deploy-rs rolls it
             # back automatically ("magic rollback").
             deploy.nodes = builtins.mapAttrs (name: system: {

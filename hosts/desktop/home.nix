@@ -17,7 +17,7 @@
         freecad-wayland # 3D CAD modelling
         # 3D printer slicer; renders through Mesa Zink to avoid a blank 3D view on NVIDIA
         (pkgs.unstable.bambu-studio.override { withNvidiaGLWorkaround = true; })
-        # `deploy .#laptop`: build the laptop's configuration here and push it to the laptop
+        # `deploy .#<name>`: build a computer's configuration and push it over SSH
         inputs.deploy-rs.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
 }
