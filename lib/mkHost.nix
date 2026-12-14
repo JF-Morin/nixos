@@ -61,12 +61,14 @@ inputs.nixpkgs.lib.nixosSystem {
             home-manager.useUserPackages = true;
 
             # One home-manager configuration per user of this computer,
-            # read from users/<name>/home.nix.
+            # read from users/<name>/home.nix plus hosts/<computer>/home.nix.
             home-manager.users = builtins.listToAttrs (map (user: {
                 name = user.username;
                 value = {config, pkgs, lib, ...}:{
                     imports = [
                         ../users/${user.username}/home.nix
+                        # This computer's home settings (monitors, extra packages)
+                        ../hosts/${sysConfig.system.name}/home.nix
                         # Adds the `programs.spicetify` options.
                         inputs.spicetify-nix.homeManagerModules.default
                     ];

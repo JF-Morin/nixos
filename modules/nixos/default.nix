@@ -29,7 +29,6 @@
         ./services/remote-access.nix # SSH and Tailscale
         ./services/docker.nix        # Docker
         ./services/printing.nix      # Printing (CUPS)
-        ./services/deploy.nix        # Lets the desktop push the laptop's configuration (deploy-rs)
 
         ./gaming.nix                 # Steam, GameMode
     ];

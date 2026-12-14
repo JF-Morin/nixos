@@ -1,8 +1,17 @@
 # Hyprland: the previous window manager, kept as a backup session (pick it on the
 # login screen). The default is now Umbriel (umbriel.nix). The whole hyprland.conf
 # is written below (monitors, startup apps, look, animations, keyboard shortcuts).
-{ config, pkgs, lib, sysConfig, ... }:
+{ config, pkgs, lib, ... }:
 
+let
+    # One `monitor =` line per screen in my.monitors (set in hosts/<name>/home.nix).
+    monitorLine = m: lib.concatStringsSep ", " (
+        [ m.name m.mode m.position (toString m.scale) ]
+        ++ lib.optionals (m.vrr != null) [ "vrr" (if m.vrr then "1" else "0") ]
+        ++ lib.optionals (m.bitDepth != null) [ "bitdepth" (toString m.bitDepth) ]
+    );
+    monitors = lib.concatMapStringsSep "\n" (m: "monitor = ${monitorLine m}") config.my.monitors;
+in
 {
     wayland.windowManager.hyprland = {
         enable = true;
@@ -21,7 +30,7 @@
         portalPackage = null;
     };
 
-    # ~/.config/hypr/hyprland.conf. The monitor line differs between desktop and laptop.
+    # ~/.config/hypr/hyprland.conf. Monitors come from my.monitors (hosts/<name>/home.nix).
     # Colours and window rules from Noctalia are added by the `source =` line at the end.
     xdg.configFile."hypr/hyprland.conf" = {
         force = true;  # Replace the file even if it was edited by hand
@@ -29,9 +38,7 @@
             ################
             ### MONITORS ###
             ################
-            monitor = ${if sysConfig.system.name == "desktop"
-                then "DP-1, 3440x1440@75, 0x0, 1, vrr, 0, bitdepth, 10"
-                else "eDP-1, 1920x1080@60, 0x0, 1"}
+            ${monitors}
 
 
             ###################

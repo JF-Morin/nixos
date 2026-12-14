@@ -93,20 +93,8 @@
 
         # (Noctalia itself is installed system-wide by programs.noctalia in modules/nixos/desktop/noctalia.nix)
 
-    ]
-        # Packages for "desktop"
-        ++ pkgs.lib.optionals (sysConfig.system.name == "desktop")[
-            freecad-wayland # 3D CAD modelling
-            # 3D printer slicer; renders through Mesa Zink to avoid a blank 3D view on NVIDIA
-            (pkgs.unstable.bambu-studio.override { withNvidiaGLWorkaround = true; })
-            # `deploy .#laptop`: build the laptop's configuration here and push it to the laptop
-            inputs.deploy-rs.packages.${pkgs.stdenv.hostPlatform.system}.default
-        ]
-        # Packages for "laptop"
-        ++ pkgs.lib.optionals (sysConfig.system.name == "laptop")[
-            brightnessctl # Screen brightness keys
-            bambu-studio # 3D printer slicer (not prebuilt: compiled on the desktop and pushed with deploy-rs)
-        ];
+    ];
+    # Packages for one computer only: hosts/<name>/home.nix
 
     # Automatic garbage collection of home-manager generations: keep last 30 days, run weekly
     nix.gc = {

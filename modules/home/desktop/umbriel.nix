@@ -7,10 +7,9 @@
 # Keybinds are written once below (keybindSections), with a description for each:
 # Nix turns them into Umbriel's keybinds and into the "Desktop" tab of the
 # Noctalia keybinds panel (Super+Shift+/, see keybinds-panel.nix).
-{ config, pkgs, lib, sysConfig, ... }:
+{ config, pkgs, lib, ... }:
 
 let
-    isDesktop = sysConfig.system.name == "desktop";
 
     tomlFormat = pkgs.formats.toml { };
 
@@ -214,17 +213,13 @@ let
         ### OUTPUTS ###
         ###############
         # Monitors. Names and modes: `umbriel outputs`.
-        output = if isDesktop then {
-            DP-1 = {
-                mode = "3440x1440@75";
-                bit_depth = 10;   # 10-bit colour
-                # vrr stays "disabled" (default): it caused black flashes on this setup.
-            };
-        } else {
-            eDP-1 = {
-                mode = "1920x1080@60";
-            };
-        };
+        # One entry per screen in my.monitors (set in hosts/<name>/home.nix).
+        # vrr is left at Umbriel's default ("disabled").
+        output = lib.listToAttrs (map (m: {
+            name = m.name;
+            value = { mode = m.mode; }
+                // lib.optionalAttrs (m.bitDepth != null) { bit_depth = m.bitDepth; };
+        }) config.my.monitors);
 
         ##################
         ### APPEARANCE ###
@@ -273,8 +268,8 @@ let
             # Hovering a window focuses it (like Hyprland follow_mouse = 1).
             focus.follows_mouse = "sloppy";
             touchpad.natural_scroll = true;
-            # The NVIDIA driver can make the hardware cursor invisible (desktop only).
-            cursor = { size = 12; } // lib.optionalAttrs isDesktop { hardware_cursor = false; };
+            # The NVIDIA driver can make the hardware cursor invisible (my.nvidia).
+            cursor = { size = 12; } // lib.optionalAttrs config.my.nvidia { hardware_cursor = false; };
         };
 
         ####################
