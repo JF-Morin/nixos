@@ -8,10 +8,6 @@
         isNormalUser = true;         # A real person (not a system service account)
         isAdmin = true;              # Adds the "wheel" (sudo) and "docker" groups
         email = "jfmorincamo@gmail.com"; # Used for git commits
-        theme = "";                  # Not used yet
-        wm = "hyprland";             # Not used yet (Hyprland is always enabled)
         defaultShell = "zsh";        # Login shell
-        term = "ghostty";            # Not used yet (set in hyprland.nix)
-        editor = "neovim";           # Not used yet (set in neovim.nix)
     };
 }

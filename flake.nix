@@ -112,18 +112,19 @@
                 in { inherit (pkgs) herdr-app herdr-core herdr-notify switch-audio-sink; };
 
             # --- Remote deployment (deploy-rs) --- #
-            # Build the laptop's system on the desktop and push it over Tailscale:
+            # One deploy target per computer with a `deployHost` in config/systems.nix.
+            # Build its system on the desktop and push it over Tailscale:
             #   deploy .#laptop
-            # If the laptop can't be reached after switching, deploy-rs rolls it
+            # If the computer can't be reached after switching, deploy-rs rolls it
             # back automatically ("magic rollback").
-            deploy.nodes.laptop = {
-                hostname = "jf-laptop";   # Tailscale name of the laptop
+            deploy.nodes = builtins.mapAttrs (name: system: {
+                hostname = system.deployHost;  # Tailscale name of the computer
                 profiles.system = {
                     sshUser = "root";      # Logs in as root with the desktop's SSH key
                     user = "root";
-                    path = deploy-rs.lib.x86_64-linux.activate.nixos self.nixosConfigurations.laptop;
+                    path = deploy-rs.lib.${system.arch}.activate.nixos self.nixosConfigurations.${name};
                 };
-            };
+            }) (nixpkgs.lib.filterAttrs (name: system: system ? deployHost) allSystems);
 
             # `nix flake check` also checks the deploy settings above.
             checks = builtins.mapAttrs (system: deployLib: deployLib.deployChecks self.deploy) deploy-rs.lib;

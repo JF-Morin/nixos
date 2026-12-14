@@ -29,6 +29,7 @@
         ./services/remote-access.nix # SSH and Tailscale
         ./services/docker.nix        # Docker
         ./services/printing.nix      # Printing (CUPS)
+        ./services/deploy.nix        # Accepts the desktop's deploy key (computers with a deployHost)
 
         ./gaming.nix                 # Steam, GameMode
     ];
