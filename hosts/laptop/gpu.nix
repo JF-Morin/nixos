@@ -35,6 +35,10 @@
             CPU_ENERGY_PERF_POLICY_ON_AC = "performance";
             CPU_ENERGY_PERF_POLICY_ON_BAT = "power";
 
+            # Keep the Bluetooth adapter awake (TLP autosuspends it after 2 s otherwise),
+            # so earbuds can connect on their own when taken out of the case.
+            USB_EXCLUDE_BTUSB = 1;
+
             # Optional: Helps prevent battery degradation if plugged in often
             # START_CHARGE_THRESH_BAT0 = 75;
             # STOP_CHARGE_THRESH_BAT0 = 80;
