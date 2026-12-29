@@ -109,7 +109,7 @@
                     system = "x86_64-linux";
                     overlays = [ self.overlays.default ];
                 };
-                in { inherit (pkgs) herdr-app herdr-core herdr-notify switch-audio-sink; };
+                in { inherit (pkgs) herdr-app herdr-core herdr-notify switch-audio-sink wifi-qr; };
 
             # --- Remote deployment (deploy-rs) --- #
             # One deploy target per computer with a `deployHost` in config/systems.nix.

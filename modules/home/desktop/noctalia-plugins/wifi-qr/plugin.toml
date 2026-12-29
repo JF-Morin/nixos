@@ -1,0 +1,11 @@
+id           = "jf/wifi-qr"
+name         = "Wi-Fi QR"
+version      = "1.0.0"
+plugin_api   = 26
+author       = "jf"
+min_noctalia = "5.0.0"
+
+# Control-center tile. Add it from Settings → Control Center shortcuts.
+[[shortcut]]
+id    = "join"
+entry = "shortcut.luau"

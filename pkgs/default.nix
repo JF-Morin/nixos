@@ -12,4 +12,5 @@ in
 
     # Shell scripts (pkgs/scripts)
     inherit (scripts) switch-audio-sink;                      # Next audio output (Super+A)
+    inherit (scripts) wifi-qr;                                # Join Wi-Fi from a QR code
 }

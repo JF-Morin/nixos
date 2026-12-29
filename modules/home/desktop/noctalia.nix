@@ -94,11 +94,18 @@ in
   home.file.".local/share/noctalia/plugins/audio-switcher/panel.luau".source =
     ./noctalia-plugins/audio-switcher/panel.luau;
 
+  # Wi-Fi QR: control-center tile to join a Wi-Fi network from a QR code.
+  # Click = webcam, right-click = clipboard image. Add it from Settings → Control Center shortcuts.
+  home.file.".local/share/noctalia/plugins/wifi-qr/plugin.toml".source =
+    ./noctalia-plugins/wifi-qr/plugin.toml;
+  home.file.".local/share/noctalia/plugins/wifi-qr/shortcut.luau".source =
+    pkgs.replaceVars ./noctalia-plugins/wifi-qr/shortcut.luau { wifiQr = "${pkgs.wifi-qr}/bin/wifi-qr"; };
+
   # Keybindings: the keybinds panel (Super+Shift+/) is installed by keybinds-panel.nix.
 
   # Turn the plugins on (installed plugins stay off until enabled).
   home.file.".config/noctalia/plugins.toml".text = ''
     [plugins]
-    enabled = ["jf/audio-switcher", "jf/keybinds"]
+    enabled = ["jf/audio-switcher", "jf/keybinds", "jf/wifi-qr"]
   '';
 }

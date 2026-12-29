@@ -38,6 +38,8 @@ let
             { keys = [ "Mod+C" ];      action = "spawn noctalia msg panel-toggle control-center"; desc = "Control center";  icon = "settings";    once = true; }
             { keys = [ "Mod+A" ];      action = "spawn switch-audio-sink && noctalia msg panel-toggle jf/audio-switcher:panel";
                                        desc = "Audio output";    icon = "volume";      once = true; }
+            { keys = [ "Mod+N" ];      action = "spawn wifi-qr camera";                            desc = "Join Wi-Fi from QR code (camera)";    icon = "qrcode"; once = true; }
+            { keys = [ "Mod+Shift+N" ]; action = "spawn wifi-qr clip";                             desc = "Join Wi-Fi from QR code (clipboard)"; icon = "qrcode"; once = true; }
             { keys = [ "Mod+Escape" ]; action = "spawn noctalia msg panel-toggle session";        desc = "Session menu";    icon = "power";       once = true; }
             { keys = [ "Ctrl+Alt+L" ]; action = "spawn noctalia msg session lock";                desc = "Lock screen";     icon = "lock";        once = true; }
             { keys = [ "Mod+Shift+slash" ]; action = "spawn noctalia msg panel-toggle jf/keybinds:panel"; desc = "This keybinds panel"; icon = "keyboard"; once = true; }
